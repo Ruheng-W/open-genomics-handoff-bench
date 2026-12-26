@@ -1,0 +1,124 @@
+{
+  "benchmark_name": "open-genomics-handoff-bench",
+  "protocol_version": "1.1.1",
+  "supersedes": ["1.0", "1.1"],
+  "status": "PRE_UNBLINDING_DRAFT_NOT_YET_PREREGISTERED",
+  "owner": "Ruheng Wang (Ruheng-W)",
+  "protocol_v1_utc": "2026-12-25T06:56:00Z",
+  "protocol_v1_1_utc": "2026-12-25T07:28:00Z",
+  "protocol_v1_1_1_utc": "2026-12-25T20:30:00Z",
+  "pinned_packages": {
+    "scansion": "1.7.0",
+    "scansion_modes": ["ab-initio", "universal"],
+    "parallax-align": "0.21.0",
+    "cladon_arms": ["1.2.0", "1.2.1", "1.11.0"],
+    "panbiota": "0.3.0",
+    "pyrodigal": "3.7.1"
+  },
+  "deterministic_seeds": {
+    "module1_dinuc_shuffle_base": 20261225,
+    "module2_primary_seed": 42,
+    "module2_within_release_seeds": [0, 1, 2],
+    "cladon_support_seed": 42
+  },
+  "module1_rules": {
+    "gc_anchor": "longest_annotated_chromosome",
+    "gc_shift_threshold_pp": 3.0,
+    "large_plasmid_min_bp": 200000,
+    "min_stratum_ref_cds": 20,
+    "min_eligible_genomes_for_sign_test": 6,
+    "pgap_matching": "strict_1to1_gff3_id_contig_strand_endpoint_no_reuse",
+    "excluded_cds_scoring_primary": "neutral_excluded_ge50pct_same_strand_or_stop_match",
+    "excluded_cds_scoring_sensitivity": "raw_unmasked",
+    "zero_tp_or_zero_pred_f1": 0.0,
+    "pgap_exclusions": ["pseudo=true", "parent_pseudogene", "partial=true", "start_range", "end_range", "multipart_or_origin_crossing", "transl_except", "transl_table_ne_11", "nonzero_phase"],
+    "plasmid_isolation_inputs": ["single_plasmid_standalone", "all_plasmids_no_chr", "full_assembly"],
+    "invariance_accessions": ["GCF_000218855.1", "GCF_000092025.1", "GCF_020546685.1"],
+    "parallax_max_target_seqs": 250,
+    "tblastn_recovery_rule": "exact_strand_and_reading_frame_and_ge50pct_ref_overlap",
+    "censor_risk_rule": "all_href_loci_on_same_replicon_sharing_best_target_gt_1",
+    "p2_adjudication": "exact_two_sided_mcnemar_on_censor_risk_vs_non_censored_paired_2x2",
+    "subprocess_timeout_s": 1800,
+    "negative_controls": ["standalone_dinuc_shuffle", "spiked_dinuc_shuffle", "standalone_native_intergenic_ge1kb", "spiked_native_intergenic_ge1kb", "reversed_protein_decoy_hit_rate"],
+    "invariance_perturbations": ["order_only", "plasmid_rc_only", "combined_order_and_rc"]
+  },
+  "module2_rules": {
+    "min_taxa": 8,
+    "min_retained_cols": 1000,
+    "repeat_mask_primary": "exact_step1_majority_acgt_consensus_direct_and_rc_ge100bp_including_adjacent_palindromes_ge200bp",
+    "repeat_mask_sensitivity": "unmasked",
+    "partition_boundary_rule": "int(i * L // K)",
+    "blocking_primary_k": 5,
+    "blocking_sensitivity_k": 10,
+    "boundary_jitter_check": "k5_interior_boundaries_shifted_plus_1_col",
+    "train_parity_max_abs_nats": 1e-6,
+    "var_inv_additivity_max_abs_nats": 1e-6,
+    "scorer_type": "numerically_guarded_expm_Pmat_ge_1e-15_rootp_ge_1e-300",
+    "collapse_polytomies": false,
+    "indel_model": false,
+    "short_branch_independent_rule": "median_pairwise_acgt_p_distance_lt_0.01",
+    "p3_base_practical_tolerance_per_site": 1e-4,
+    "p3_effective_band": "max(1e-4, k5_shift1_jitter[arm_a], k5_shift1_jitter[arm_b])",
+    "p3_agreement_rule": "both_K5_and_K10_must_agree_beyond_effective_band",
+    "p3_min_scorable_short_branch_datasets": 3,
+    "p4_primary_contrast": "1.11.0_vs_1.2.1_pruned_deduplicated_leaves",
+    "p4_noise_ceiling": "max(within_perturbation_dedup_nRF, K5_fold_to_fold_dedup_nRF)_across_both_arms",
+    "p4_incompatible_stable_rule": "at_least_1_incompatible_4of5_dedup_split_pair_displayed_by_ge1_alignment_column",
+    "fit_timeout_s": 600
+  },
+  "module1_nonblind_dryrun_controls": [
+    {
+      "accession": "GCF_000006945.2",
+      "organism": "Salmonella enterica subsp. enterica serovar Typhimurium str. LT2",
+      "role": "nonblind_control_1_curated_refseq_and_scansion_readme_baseline",
+      "prior_exposure": "scansion v1.7.0 README plasmid table and scansion#12 review logs"
+    },
+    {
+      "accession": "GCF_000240185.1",
+      "organism": "Klebsiella pneumoniae subsp. pneumoniae MGH 78578",
+      "role": "nonblind_control_2_pgap_wp_pseudogenes_and_limitation4_plasmid_NC_016839_1",
+      "prior_exposure": "scansion#1, scansion#12, and scansion v1.7.0 README Limitation 4 (NC_016839.1)"
+    }
+  ],
+  "module1_excluded_ledger": {
+    "prior_accessions": [
+      "GCF_000002945.2", "GCF_000005845.2", "GCF_000006765.1", "GCF_000006945.2",
+      "GCF_000009045.1", "GCF_000013465.1", "GCF_000018445.1", "GCF_000174395.2",
+      "GCF_000195955.2", "GCF_000240185.1", "GCF_000285655.3", "GCF_000364385.3"
+    ],
+    "excluded_readme_and_local_taxa": [
+      "Escherichia coli", "Klebsiella pneumoniae", "Salmonella enterica",
+      "Pseudomonas aeruginosa", "Mycobacterium tuberculosis", "Bacillus subtilis",
+      "Mycoplasma genitalium", "Bacteroides thetaiotaomicron", "Synechocystis PCC6803",
+      "Halobacterium salinarum", "Streptomyces coelicolor", "Borreliella burgdorferi",
+      "Enterococcus faecium", "Schizosaccharomyces pombe"
+    ]
+  },
+  "module1_blind_genomes": [
+    {"accession": "GCF_000218855.1", "organism": "Clostridium acetobutylicum DSM 1731", "clade": "Firmicutes", "meta_gc": 31.0, "meta_replicons": 3, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": true, "meta_eligible_P1b_dgc3": false, "role": "blind_holdout"},
+    {"accession": "GCF_003176835.1", "organism": "Lactococcus lactis subsp. lactis", "clade": "Firmicutes", "meta_gc": 35.0, "meta_replicons": 2, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": true, "meta_eligible_P1b_dgc3": false, "role": "blind_holdout"},
+    {"accession": "GCF_000014445.1", "organism": "Leuconostoc mesenteroides subsp. mesenteroides ATCC 8293", "clade": "Firmicutes", "meta_gc": 37.5, "meta_replicons": 2, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": true, "meta_eligible_P1b_dgc3": false, "role": "blind_holdout"},
+    {"accession": "GCF_000146165.2", "organism": "Shewanella oneidensis MR-1", "clade": "Gammaproteobacteria", "meta_gc": 46.0, "meta_replicons": 2, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": true, "meta_eligible_P1b_dgc3": false, "role": "blind_holdout"},
+    {"accession": "GCF_008369605.1", "organism": "Vibrio cholerae", "clade": "Gammaproteobacteria", "meta_gc": 47.5, "meta_replicons": 3, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": true, "meta_eligible_P1b_dgc3": true, "role": "blind_holdout"},
+    {"accession": "GCF_000092025.1", "organism": "Agrobacterium fabrum str. C58", "clade": "Alphaproteobacteria", "meta_gc": 59.0, "meta_replicons": 4, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": false, "meta_eligible_P1b_dgc3": "borderline_3.0pp", "role": "blind_holdout"},
+    {"accession": "GCF_037023865.1", "organism": "Ensifer meliloti", "clade": "Alphaproteobacteria", "meta_gc": 62.0, "meta_replicons": 3, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": false, "meta_eligible_P1b_dgc3": "borderline_3.0pp", "role": "blind_holdout"},
+    {"accession": "GCF_000696675.2", "organism": "Rhodococcus erythropolis R138", "clade": "Actinomycetota", "meta_gc": 62.5, "meta_replicons": 3, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": true, "meta_eligible_P1b_dgc3": false, "role": "blind_holdout"},
+    {"accession": "GCF_020546685.1", "organism": "Deinococcus radiodurans R1", "clade": "Deinococcota", "meta_gc": 66.5, "meta_replicons": 4, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": true, "meta_eligible_P1b_dgc3": true, "role": "blind_holdout"},
+    {"accession": "GCF_003324715.1", "organism": "Cereibacter sphaeroides 2.4.1", "clade": "Alphaproteobacteria", "meta_gc": 69.0, "meta_replicons": 6, "meta_eligible_P1_all": true, "meta_eligible_P1a_small": true, "meta_eligible_P1b_dgc3": true, "role": "blind_holdout"}
+  ],
+  "module2_nonblind_controls": [
+    {"id": "Parser_Format_Rehearsal", "role": "nonblind_fasta_nexus_phylip_extensionless_parser_test"},
+    {"id": "Synthetic_RC_Ambig_Gap", "role": "nonblind_wheel_parity_rc_and_unguarded_heldout_probe"},
+    {"id": "Synthetic_Divergent_Timing", "role": "nonblind_40tax_15kb_divergent_timing_probe"},
+    {"id": "Banksia_PosCtrl", "doi": "10.5061/dryad.69p8cz94x", "download_url": "https://zenodo.org/api/records/7075263/files/Wilson_2022_chloroplast_HairpinBanksia_alignment.nex/content", "expected_sha256": "ca9e52f4ac9ea8af72fe650d0237a756f799162c2ee348e692cccd227fd3805a", "role": "nonblind_positive_control_only"}
+  ],
+  "module2_blind_alignments": [
+    {"id": "Orchid_ycf1", "doi": "10.5061/dryad.q2s7h", "file": "Orchid 3'ycf1.nex", "expected_md5": "e956821c91632a4f6c3e262a8bb5912a", "download_url": "https://zenodo.org/api/records/4981765/files/Orchid%203'ycf1.nex/content", "role": "blind_holdout"},
+    {"id": "Vanilla_Plastome", "doi": "10.5061/dryad.m905qfv3q", "file": "vanilla_haps_plastome.fasta", "expected_md5": "77bebd24705104126cdde79c09c8ef98", "download_url": "https://zenodo.org/api/records/6612642/files/vanilla_haps_plastome.fasta/content", "role": "blind_holdout"},
+    {"id": "Gentianinae_Plastid", "doi": "10.5061/dryad.h70rxwdgw", "file": "1_Phylogeny_64_genes_Original_alignments.fasta", "expected_md5": "278652229c4db741ccc2402a296c2d11", "download_url": "https://zenodo.org/api/records/5620073/files/1_Phylogeny_64_genes_Original_alignments.fasta/content", "role": "blind_holdout"},
+    {"id": "Chloroplast47", "doi": "10.5061/dryad.33817", "file": "total_134553", "expected_md5": "c6c7f2b533c5de9e663f0f39177e827e", "download_url": "https://zenodo.org/api/records/4959327/files/total_134553/content", "role": "blind_holdout"},
+    {"id": "Rickettsia_CoreGenome", "doi": "10.5061/dryad.6cn66", "file": "core genome alignment - 1st & 2nd codon positions.nex", "expected_md5": "479498af9120c4e1f3370fa186b5ab43", "download_url": "https://zenodo.org/api/records/4979018/files/core%20genome%20alignment%20-%201st%20&%202nd%20codon%20positions.nex/content", "role": "blind_holdout"},
+    {"id": "Halymeniaceae_RedAlgae_cpDNA", "doi": "10.5281/zenodo.19481128", "file": "08_cpDNA_65taxa_170genes_partitionbygene.nex", "expected_md5": "549b5954e53ea770a452addaddb70ec9", "download_url": "https://zenodo.org/api/records/19481128/files/08_cpDNA_65taxa_170genes_partitionbygene.nex/content", "role": "blind_holdout"},
+    {"id": "Bromeliaceae_Plastome", "doi": "10.5281/zenodo.3515784", "file": "cp-dataset-1_readmapping.phy", "expected_md5": "e4be773802460a0c7dad20683ca7d7aa", "download_url": "https://zenodo.org/api/records/3515784/files/cp-dataset-1_readmapping.phy/content", "role": "blind_holdout"}
+  ]
+}

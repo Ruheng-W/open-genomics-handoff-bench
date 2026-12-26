@@ -1,0 +1,704 @@
+{
+  "mode": "dryrun_nonblind_only",
+  "protocol_version": "1.1",
+  "elapsed_s": 1178.62,
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "python": "3.12.2",
+  "panbiota_contract": {
+    "panbiota_version": "0.3.0",
+    "pb_annotate": {
+      "status": "ok"
+    },
+    "pb_index_proteins": {
+      "status": "error",
+      "error_type": "TypeError",
+      "message": "index() got an unexpected keyword argument 'chunk_size'",
+      "known_upstream_issue": "openevidence/panbiota#15"
+    }
+  },
+  "control_result": {
+    "accession": "GCF_000006945.2",
+    "sha256_fna": "196a3eff4e6e6ed597173cc15d9dbde4cd55d76ad4d1b046da34cd75629c65cd",
+    "sha256_gff": "5613c7edab70a26a3b6ba56c723808f8a10aabdb6b50997b8ce643c6232eb79e",
+    "primary_chr": "NC_003197.2",
+    "replicons": {
+      "NC_003197.2": {
+        "length": 4857450,
+        "gc_pct": 52.2217,
+        "delta_gc_pp": 0.0,
+        "abs_delta_gc_ge3": false,
+        "replicon_class": "primary_chr",
+        "is_accessory_plasmid": false
+      },
+      "NC_003277.2": {
+        "length": 93933,
+        "gc_pct": 53.1272,
+        "delta_gc_pp": 0.9055,
+        "abs_delta_gc_ge3": false,
+        "replicon_class": "small_plasmid",
+        "is_accessory_plasmid": true
+      }
+    },
+    "pgap_valid_cds": 4550,
+    "pgap_exclusions": {
+      "transl_except_or_exception": 3,
+      "multipart_or_origin_crossing": 1
+    },
+    "callers": {
+      "scansion_universal": {
+        "wall_s": 128.567,
+        "strata": {
+          "all": {
+            "n_ref": 4550,
+            "n_pred": 4433,
+            "exact_stop": {
+              "tp": 4343,
+              "recall": 0.9545054945054945,
+              "precision": 0.9796977216332055,
+              "f1": 0.9669375487031058
+            },
+            "exact_gene": {
+              "tp": 3829,
+              "recall": 0.8415384615384616,
+              "precision": 0.8637491540717347,
+              "f1": 0.8524991650896137
+            }
+          },
+          "primary_chr": {
+            "n_ref": 4448,
+            "n_pred": 4333,
+            "exact_stop": {
+              "tp": 4256,
+              "recall": 0.9568345323741008,
+              "precision": 0.9822294022617124,
+              "f1": 0.9693656758911287
+            },
+            "exact_gene": {
+              "tp": 3755,
+              "recall": 0.8441996402877698,
+              "precision": 0.8666051234710362,
+              "f1": 0.8552556656417266
+            }
+          },
+          "secondary_chr": null,
+          "large_plasmid": null,
+          "small_plasmid": {
+            "n_ref": 102,
+            "n_pred": 100,
+            "exact_stop": {
+              "tp": 87,
+              "recall": 0.8529411764705882,
+              "precision": 0.87,
+              "f1": 0.8613861386138614
+            },
+            "exact_gene": {
+              "tp": 74,
+              "recall": 0.7254901960784313,
+              "precision": 0.74,
+              "f1": 0.7326732673267328
+            }
+          },
+          "plasmid_all": {
+            "n_ref": 102,
+            "n_pred": 100,
+            "exact_stop": {
+              "tp": 87,
+              "recall": 0.8529411764705882,
+              "precision": 0.87,
+              "f1": 0.8613861386138614
+            },
+            "exact_gene": {
+              "tp": 74,
+              "recall": 0.7254901960784313,
+              "precision": 0.74,
+              "f1": 0.7326732673267328
+            }
+          },
+          "plasmid_dgc_ge3": null,
+          "plasmid_dgc_lt3": {
+            "n_ref": 102,
+            "n_pred": 100,
+            "exact_stop": {
+              "tp": 87,
+              "recall": 0.8529411764705882,
+              "precision": 0.87,
+              "f1": 0.8613861386138614
+            },
+            "exact_gene": {
+              "tp": 74,
+              "recall": 0.7254901960784313,
+              "precision": 0.74,
+              "f1": 0.7326732673267328
+            }
+          }
+        }
+      },
+      "scansion_ab-initio": {
+        "wall_s": 16.156,
+        "strata": {
+          "all": {
+            "n_ref": 4550,
+            "n_pred": 4529,
+            "exact_stop": {
+              "tp": 4311,
+              "recall": 0.9474725274725275,
+              "precision": 0.9518657540295871,
+              "f1": 0.9496640599184932
+            },
+            "exact_gene": {
+              "tp": 3785,
+              "recall": 0.8318681318681319,
+              "precision": 0.8357253256789579,
+              "f1": 0.833792267870911
+            }
+          },
+          "primary_chr": {
+            "n_ref": 4448,
+            "n_pred": 4416,
+            "exact_stop": {
+              "tp": 4220,
+              "recall": 0.9487410071942446,
+              "precision": 0.9556159420289855,
+              "f1": 0.9521660649819493
+            },
+            "exact_gene": {
+              "tp": 3708,
+              "recall": 0.8336330935251799,
+              "precision": 0.8396739130434783,
+              "f1": 0.8366425992779783
+            }
+          },
+          "secondary_chr": null,
+          "large_plasmid": null,
+          "small_plasmid": {
+            "n_ref": 102,
+            "n_pred": 113,
+            "exact_stop": {
+              "tp": 91,
+              "recall": 0.8921568627450981,
+              "precision": 0.8053097345132744,
+              "f1": 0.8465116279069769
+            },
+            "exact_gene": {
+              "tp": 77,
+              "recall": 0.7549019607843137,
+              "precision": 0.6814159292035398,
+              "f1": 0.7162790697674417
+            }
+          },
+          "plasmid_all": {
+            "n_ref": 102,
+            "n_pred": 113,
+            "exact_stop": {
+              "tp": 91,
+              "recall": 0.8921568627450981,
+              "precision": 0.8053097345132744,
+              "f1": 0.8465116279069769
+            },
+            "exact_gene": {
+              "tp": 77,
+              "recall": 0.7549019607843137,
+              "precision": 0.6814159292035398,
+              "f1": 0.7162790697674417
+            }
+          },
+          "plasmid_dgc_ge3": null,
+          "plasmid_dgc_lt3": {
+            "n_ref": 102,
+            "n_pred": 113,
+            "exact_stop": {
+              "tp": 91,
+              "recall": 0.8921568627450981,
+              "precision": 0.8053097345132744,
+              "f1": 0.8465116279069769
+            },
+            "exact_gene": {
+              "tp": 77,
+              "recall": 0.7549019607843137,
+              "precision": 0.6814159292035398,
+              "f1": 0.7162790697674417
+            }
+          }
+        }
+      },
+      "pyrodigal_single": {
+        "wall_s": 1.339,
+        "strata": {
+          "all": {
+            "n_ref": 4550,
+            "n_pred": 4629,
+            "exact_stop": {
+              "tp": 4434,
+              "recall": 0.9745054945054945,
+              "precision": 0.9578742709008425,
+              "f1": 0.9661183135417802
+            },
+            "exact_gene": {
+              "tp": 3908,
+              "recall": 0.8589010989010989,
+              "precision": 0.8442428170231151,
+              "f1": 0.8515088789628499
+            }
+          },
+          "primary_chr": {
+            "n_ref": 4448,
+            "n_pred": 4513,
+            "exact_stop": {
+              "tp": 4338,
+              "recall": 0.9752697841726619,
+              "precision": 0.9612231331708398,
+              "f1": 0.9681955138935388
+            },
+            "exact_gene": {
+              "tp": 3829,
+              "recall": 0.8608363309352518,
+              "precision": 0.8484378462220252,
+              "f1": 0.8545921214150207
+            }
+          },
+          "secondary_chr": null,
+          "large_plasmid": null,
+          "small_plasmid": {
+            "n_ref": 102,
+            "n_pred": 116,
+            "exact_stop": {
+              "tp": 96,
+              "recall": 0.9411764705882353,
+              "precision": 0.8275862068965517,
+              "f1": 0.8807339449541284
+            },
+            "exact_gene": {
+              "tp": 79,
+              "recall": 0.7745098039215687,
+              "precision": 0.6810344827586207,
+              "f1": 0.724770642201835
+            }
+          },
+          "plasmid_all": {
+            "n_ref": 102,
+            "n_pred": 116,
+            "exact_stop": {
+              "tp": 96,
+              "recall": 0.9411764705882353,
+              "precision": 0.8275862068965517,
+              "f1": 0.8807339449541284
+            },
+            "exact_gene": {
+              "tp": 79,
+              "recall": 0.7745098039215687,
+              "precision": 0.6810344827586207,
+              "f1": 0.724770642201835
+            }
+          },
+          "plasmid_dgc_ge3": null,
+          "plasmid_dgc_lt3": {
+            "n_ref": 102,
+            "n_pred": 116,
+            "exact_stop": {
+              "tp": 96,
+              "recall": 0.9411764705882353,
+              "precision": 0.8275862068965517,
+              "f1": 0.8807339449541284
+            },
+            "exact_gene": {
+              "tp": 79,
+              "recall": 0.7745098039215687,
+              "precision": 0.6810344827586207,
+              "f1": 0.724770642201835
+            }
+          }
+        }
+      },
+      "pyrodigal_meta": {
+        "wall_s": 10.932,
+        "strata": {
+          "all": {
+            "n_ref": 4550,
+            "n_pred": 4619,
+            "exact_stop": {
+              "tp": 4432,
+              "recall": 0.9740659340659341,
+              "precision": 0.9595150465468716,
+              "f1": 0.9667357399934562
+            },
+            "exact_gene": {
+              "tp": 3904,
+              "recall": 0.858021978021978,
+              "precision": 0.8452045897380386,
+              "f1": 0.851565056167521
+            }
+          },
+          "primary_chr": {
+            "n_ref": 4448,
+            "n_pred": 4503,
+            "exact_stop": {
+              "tp": 4337,
+              "recall": 0.9750449640287769,
+              "precision": 0.9631356873195648,
+              "f1": 0.9690537370126243
+            },
+            "exact_gene": {
+              "tp": 3826,
+              "recall": 0.8601618705035972,
+              "precision": 0.8496557850322007,
+              "f1": 0.8548765501061334
+            }
+          },
+          "secondary_chr": null,
+          "large_plasmid": null,
+          "small_plasmid": {
+            "n_ref": 102,
+            "n_pred": 116,
+            "exact_stop": {
+              "tp": 95,
+              "recall": 0.9313725490196079,
+              "precision": 0.8189655172413793,
+              "f1": 0.871559633027523
+            },
+            "exact_gene": {
+              "tp": 78,
+              "recall": 0.7647058823529411,
+              "precision": 0.6724137931034483,
+              "f1": 0.7155963302752292
+            }
+          },
+          "plasmid_all": {
+            "n_ref": 102,
+            "n_pred": 116,
+            "exact_stop": {
+              "tp": 95,
+              "recall": 0.9313725490196079,
+              "precision": 0.8189655172413793,
+              "f1": 0.871559633027523
+            },
+            "exact_gene": {
+              "tp": 78,
+              "recall": 0.7647058823529411,
+              "precision": 0.6724137931034483,
+              "f1": 0.7155963302752292
+            }
+          },
+          "plasmid_dgc_ge3": null,
+          "plasmid_dgc_lt3": {
+            "n_ref": 102,
+            "n_pred": 116,
+            "exact_stop": {
+              "tp": 95,
+              "recall": 0.9313725490196079,
+              "precision": 0.8189655172413793,
+              "f1": 0.871559633027523
+            },
+            "exact_gene": {
+              "tp": 78,
+              "recall": 0.7647058823529411,
+              "precision": 0.6724137931034483,
+              "f1": 0.7155963302752292
+            }
+          }
+        }
+      }
+    },
+    "negative_controls": {
+      "dinuc_shuffle_bp": 50000,
+      "native_intergenic_count": 20,
+      "native_intergenic_bp": 25725,
+      "scansion_universal": {
+        "standalone_shuf_calls": 0,
+        "standalone_shuf_calls_per_mb": 0.0,
+        "spiked_shuf_calls": 0,
+        "spiked_shuf_calls_per_mb": 0.0,
+        "standalone_intergenic_calls": 0,
+        "spiked_intergenic_calls": 3,
+        "spiked_intergenic_calls_per_mb": 116.62
+      },
+      "scansion_ab-initio": {
+        "standalone_shuf_calls": 0,
+        "standalone_shuf_calls_per_mb": 0.0,
+        "spiked_shuf_calls": 0,
+        "spiked_shuf_calls_per_mb": 0.0,
+        "standalone_intergenic_calls": 0,
+        "spiked_intergenic_calls": 14,
+        "spiked_intergenic_calls_per_mb": 544.22
+      },
+      "pyrodigal_single_spiked": {
+        "spiked_shuf_calls": 14,
+        "spiked_shuf_calls_per_mb": 280.0,
+        "spiked_intergenic_calls": 21,
+        "spiked_intergenic_calls_per_mb": 816.33
+      }
+    },
+    "invariance": {
+      "universal": {
+        "order_only": {
+          "exact_multiset_equal": true,
+          "jaccard": 1.0,
+          "n_base": 4433,
+          "n_pert": 4433,
+          "n_symmetric_diff": 0
+        },
+        "plasmid_rc_only": {
+          "exact_multiset_equal": true,
+          "jaccard": 1.0,
+          "n_base": 4433,
+          "n_pert": 4433,
+          "n_symmetric_diff": 0
+        },
+        "combined_order_and_rc": {
+          "exact_multiset_equal": true,
+          "jaccard": 1.0,
+          "n_base": 4433,
+          "n_pert": 4433,
+          "n_symmetric_diff": 0
+        }
+      },
+      "ab-initio": {
+        "order_only": {
+          "exact_multiset_equal": true,
+          "jaccard": 1.0,
+          "n_base": 4529,
+          "n_pert": 4529,
+          "n_symmetric_diff": 0
+        },
+        "plasmid_rc_only": {
+          "exact_multiset_equal": true,
+          "jaccard": 1.0,
+          "n_base": 4529,
+          "n_pert": 4529,
+          "n_symmetric_diff": 0
+        },
+        "combined_order_and_rc": {
+          "exact_multiset_equal": true,
+          "jaccard": 1.0,
+          "n_base": 4529,
+          "n_pert": 4529,
+          "n_symmetric_diff": 0
+        }
+      }
+    },
+    "propagation": {
+      "n_pgap_translated_ge20aa": 4547,
+      "n_href_total": 3284,
+      "n_href_accessory": 62,
+      "decoy_reversed_hits": 5,
+      "decoy_reversed_hit_rate": 0.0011,
+      "callers": {
+        "scansion_universal": {
+          "buckets": {
+            "all": {
+              "n_href": 3284,
+              "matched_stop": 3172,
+              "retained_hit": 3172,
+              "lost_unmatched_cds": 112,
+              "lost_matched_cds": 0
+            },
+            "chromosome": {
+              "n_href": 3222,
+              "matched_stop": 3117,
+              "retained_hit": 3117,
+              "lost_unmatched_cds": 105,
+              "lost_matched_cds": 0
+            },
+            "bin_lt35": {
+              "n_href": 619,
+              "matched_stop": 616,
+              "retained_hit": 616,
+              "lost_unmatched_cds": 3,
+              "lost_matched_cds": 0
+            },
+            "bin_ge60": {
+              "n_href": 2363,
+              "matched_stop": 2262,
+              "retained_hit": 2262,
+              "lost_unmatched_cds": 101,
+              "lost_matched_cds": 0
+            },
+            "bin_35_60": {
+              "n_href": 302,
+              "matched_stop": 294,
+              "retained_hit": 294,
+              "lost_unmatched_cds": 8,
+              "lost_matched_cds": 0
+            },
+            "accessory_plasmid": {
+              "n_href": 62,
+              "matched_stop": 55,
+              "retained_hit": 55,
+              "lost_unmatched_cds": 7,
+              "lost_matched_cds": 0
+            }
+          },
+          "n_unmatched_href": 112,
+          "unmatched_href_ids_sample": [
+            "cds-NP_446529.1",
+            "cds-NP_446563.1",
+            "cds-NP_459119.1",
+            "cds-NP_446753.1",
+            "cds-NP_446754.1",
+            "cds-NP_446779.1",
+            "cds-NP_459329.1",
+            "cds-NP_459343.1",
+            "cds-NP_459357.3",
+            "cds-NP_446891.1",
+            "cds-NP_459465.1",
+            "cds-NP_459553.1",
+            "cds-NP_459621.1",
+            "cds-NP_459881.1",
+            "cds-NP_459923.1",
+            "cds-NP_459930.1",
+            "cds-NP_459946.1",
+            "cds-NP_459982.1",
+            "cds-NP_459985.1",
+            "cds-NP_459986.1"
+          ]
+        },
+        "scansion_ab-initio": {
+          "buckets": {
+            "all": {
+              "n_href": 3284,
+              "matched_stop": 3142,
+              "retained_hit": 3140,
+              "lost_unmatched_cds": 142,
+              "lost_matched_cds": 2
+            },
+            "chromosome": {
+              "n_href": 3222,
+              "matched_stop": 3085,
+              "retained_hit": 3083,
+              "lost_unmatched_cds": 137,
+              "lost_matched_cds": 2
+            },
+            "bin_lt35": {
+              "n_href": 619,
+              "matched_stop": 606,
+              "retained_hit": 605,
+              "lost_unmatched_cds": 13,
+              "lost_matched_cds": 1
+            },
+            "bin_ge60": {
+              "n_href": 2363,
+              "matched_stop": 2242,
+              "retained_hit": 2242,
+              "lost_unmatched_cds": 121,
+              "lost_matched_cds": 0
+            },
+            "bin_35_60": {
+              "n_href": 302,
+              "matched_stop": 294,
+              "retained_hit": 293,
+              "lost_unmatched_cds": 8,
+              "lost_matched_cds": 1
+            },
+            "accessory_plasmid": {
+              "n_href": 62,
+              "matched_stop": 57,
+              "retained_hit": 57,
+              "lost_unmatched_cds": 5,
+              "lost_matched_cds": 0
+            }
+          },
+          "n_unmatched_href": 142,
+          "unmatched_href_ids_sample": [
+            "cds-NP_446529.1",
+            "cds-NP_446563.1",
+            "cds-NP_459119.1",
+            "cds-NP_459275.1",
+            "cds-NP_459291.1",
+            "cds-NP_459293.1",
+            "cds-NP_446753.1",
+            "cds-NP_446754.1",
+            "cds-NP_459302.1",
+            "cds-NP_446779.1",
+            "cds-NP_459336.1",
+            "cds-NP_459337.1",
+            "cds-NP_459342.1",
+            "cds-NP_459343.1",
+            "cds-NP_459357.3",
+            "cds-NP_446891.1",
+            "cds-NP_459465.1",
+            "cds-NP_459550.1",
+            "cds-NP_459705.1",
+            "cds-NP_459707.1"
+          ]
+        },
+        "pyrodigal_single": {
+          "buckets": {
+            "all": {
+              "n_href": 3284,
+              "matched_stop": 3221,
+              "retained_hit": 3221,
+              "lost_unmatched_cds": 63,
+              "lost_matched_cds": 0
+            },
+            "chromosome": {
+              "n_href": 3222,
+              "matched_stop": 3162,
+              "retained_hit": 3162,
+              "lost_unmatched_cds": 60,
+              "lost_matched_cds": 0
+            },
+            "bin_lt35": {
+              "n_href": 619,
+              "matched_stop": 619,
+              "retained_hit": 619,
+              "lost_unmatched_cds": 0,
+              "lost_matched_cds": 0
+            },
+            "bin_ge60": {
+              "n_href": 2363,
+              "matched_stop": 2304,
+              "retained_hit": 2304,
+              "lost_unmatched_cds": 59,
+              "lost_matched_cds": 0
+            },
+            "bin_35_60": {
+              "n_href": 302,
+              "matched_stop": 298,
+              "retained_hit": 298,
+              "lost_unmatched_cds": 4,
+              "lost_matched_cds": 0
+            },
+            "accessory_plasmid": {
+              "n_href": 62,
+              "matched_stop": 59,
+              "retained_hit": 59,
+              "lost_unmatched_cds": 3,
+              "lost_matched_cds": 0
+            }
+          },
+          "n_unmatched_href": 63,
+          "unmatched_href_ids_sample": [
+            "cds-NP_459048.1",
+            "cds-NP_446529.1",
+            "cds-NP_446563.1",
+            "cds-NP_459119.1",
+            "cds-NP_446753.1",
+            "cds-NP_446779.1",
+            "cds-NP_459321.1",
+            "cds-NP_459343.1",
+            "cds-NP_459357.3",
+            "cds-NP_446891.1",
+            "cds-NP_459465.1",
+            "cds-NP_447013.1",
+            "cds-NP_459930.1",
+            "cds-NP_459986.1",
+            "cds-NP_460028.1",
+            "cds-NP_460040.1",
+            "cds-NP_460062.1",
+            "cds-NP_460213.1",
+            "cds-NP_460234.1",
+            "cds-NP_447756.1"
+          ]
+        }
+      },
+      "tblastn_translated_recovery": {
+        "n_unmatched_scansion_universal_href": 112,
+        "n_missed_accessory": 7,
+        "n_censor_risk_multicopy": 7,
+        "whole_replicon_recovered_all": 93,
+        "whole_replicon_recovered_accessory": 5,
+        "tiled10k_recovered_all": 107,
+        "tiled10k_recovered_accessory": 5
+      }
+    }
+  }
+}

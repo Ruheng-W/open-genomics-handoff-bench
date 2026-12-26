@@ -1,0 +1,51 @@
+{
+  "benchmark_name": "open-genomics-handoff-bench",
+  "owner": "Ruheng Wang (Ruheng-W)",
+  "protocol_frozen_utc": "2026-12-25T06:56:00Z",
+  "pinned_packages": {
+    "scansion": "1.7.0",
+    "parallax-align": "0.21.0",
+    "cladon_arms": ["1.2.0", "1.2.1", "1.11.0"],
+    "panbiota": "0.3.0",
+    "pyrodigal": "3.7.1"
+  },
+  "module1_excluded_prior_accessions": [
+    "GCF_000002945.2",
+    "GCF_000005845.2",
+    "GCF_000006765.1",
+    "GCF_000009045.1",
+    "GCF_000013465.1",
+    "GCF_000018445.1",
+    "GCF_000174395.2",
+    "GCF_000195955.2",
+    "GCF_000240185.1",
+    "GCF_000285655.3",
+    "GCF_000364385.3"
+  ],
+  "module1_blind_genomes": [
+    {"accession": "GCF_002151505.1", "organism": "Borreliella burgdorferi", "phylum_class": "Spirochaetes", "meta_gc": 28.5, "meta_replicons": 13},
+    {"accession": "GCF_003176835.1", "organism": "Lactococcus lactis subsp. lactis", "phylum_class": "Firmicutes", "meta_gc": 35.0, "meta_replicons": 2},
+    {"accession": "GCF_006094295.1", "organism": "Bacillus cereus ATCC 14579", "phylum_class": "Firmicutes", "meta_gc": 35.5, "meta_replicons": 2},
+    {"accession": "GCF_009734005.1", "organism": "Enterococcus faecium", "phylum_class": "Firmicutes", "meta_gc": 38.0, "meta_replicons": 2},
+    {"accession": "GCF_008369605.1", "organism": "Vibrio cholerae", "phylum_class": "Gammaproteobacteria", "meta_gc": 47.5, "meta_replicons": 3},
+    {"accession": "GCF_000006945.2", "organism": "Salmonella enterica subsp. enterica serovar Typhimurium str. LT2", "phylum_class": "Gammaproteobacteria", "meta_gc": 52.0, "meta_replicons": 2},
+    {"accession": "GCF_000092025.1", "organism": "Agrobacterium fabrum str. C58", "phylum_class": "Alphaproteobacteria", "meta_gc": 59.0, "meta_replicons": 4},
+    {"accession": "GCF_037023865.1", "organism": "Ensifer meliloti", "phylum_class": "Alphaproteobacteria", "meta_gc": 62.0, "meta_replicons": 3},
+    {"accession": "GCF_020546685.1", "organism": "Deinococcus radiodurans R1", "phylum_class": "Deinococcota", "meta_gc": 66.5, "meta_replicons": 4},
+    {"accession": "GCF_001718895.1", "organism": "Burkholderia cenocepacia", "phylum_class": "Betaproteobacteria", "meta_gc": 67.5, "meta_replicons": 3}
+  ],
+  "module2_blind_alignments": [
+    {"id": "Brachistus_Solanaceae", "doi": "10.5061/dryad.83bk3jb0n", "file": "align_39combined.nex", "download_url": "https://datadryad.org/api/v2/files/2951441/download", "role": "blind_holdout"},
+    {"id": "Stizophyllum_Bignoniaceae", "doi": "10.5061/dryad.vx0k6dk13", "file": "Seq_alignment_cpDNA.nex", "download_url": "https://datadryad.org/api/v2/files/3880998/download", "role": "blind_holdout"},
+    {"id": "Orchid_ycf1", "doi": "10.5061/dryad.q2s7h", "file": "Orchid 3'ycf1.nex", "download_url": "https://datadryad.org/api/v2/files/29259/download", "role": "blind_holdout"},
+    {"id": "Vanilla_Plastome", "doi": "10.5061/dryad.m905qfv3q", "file": "vanilla_haps_plastome.fasta", "download_url": "https://datadryad.org/api/v2/files/1544006/download", "role": "blind_holdout"},
+    {"id": "Gentianinae_Plastid", "doi": "10.5061/dryad.h70rxwdgw", "file": "1_Phylogeny_64_genes_Original_alignments.fasta", "download_url": "https://datadryad.org/api/v2/files/466978/download", "role": "blind_holdout"},
+    {"id": "Chloroplast47", "doi": "10.5061/dryad.33817", "file": "total_134553", "download_url": "https://datadryad.org/api/v2/files/85370/download", "role": "blind_holdout"},
+    {"id": "Diatom_Plastomes", "doi": "10.5061/dryad.76hdr7t5j", "file": "CP125Align.fasta", "download_url": "https://datadryad.org/api/v2/files/4141323/download", "role": "blind_holdout"}
+  ],
+  "module2_positive_control": {
+    "id": "Banksia_PosCtrl",
+    "doi": "10.5061/dryad.69p8cz94x",
+    "role": "positive_control_only"
+  }
+}
