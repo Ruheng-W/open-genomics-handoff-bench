@@ -220,6 +220,36 @@ def test_protocol_manifest_table_consistency() -> None:
         assert re.search(pat, proto), f"Table row mismatch for {acc} (expected clade={g['clade']}, gc={gc})"
 
 
+def test_checkpoint_provenance_reuse_and_rejection() -> None:
+    prov = {
+        "protocol_sha256": "aaaa1111",
+        "script_hashes": {"runner.py": "bbbb2222", "cohort.json": "cccc3333"},
+        "mode": "blind",
+    }
+    sample = {"status": "ok", "value": 42}
+    with tempfile.TemporaryDirectory() as td:
+        for mod_name, mod in (("m1_runner", m1_runner), ("m2_runner", m2_runner)):
+            p = Path(td) / f"{mod_name}_ckpt.json"
+            mod.save_ckpt(p, sample, prov)
+            # 1) Exact provenance match -> reuse and strip internal provenance field
+            got = mod.load_valid_ckpt(p, prov)
+            assert got == sample and "_checkpoint_provenance" not in got
+            # 2) Changed protocol SHA -> reject
+            assert mod.load_valid_ckpt(p, dict(prov, protocol_sha256="dddd9999")) is None
+            # 3) Changed script SHA -> reject
+            assert mod.load_valid_ckpt(p, dict(prov, script_hashes={"runner.py": "eeee0000", "cohort.json": "cccc3333"})) is None
+            # 4) Changed mode (dryrun vs blind) -> reject
+            assert mod.load_valid_ckpt(p, dict(prov, mode="dryrun")) is None
+            # 5) Missing provenance key -> reject
+            p_noprov = Path(td) / f"{mod_name}_noprov.json"
+            p_noprov.write_text(json.dumps(sample), encoding="utf-8")
+            assert mod.load_valid_ckpt(p_noprov, prov) is None
+            # 6) Corrupt JSON -> reject cleanly (no crash)
+            p_bad = Path(td) / f"{mod_name}_bad.json"
+            p_bad.write_text("{corrupt", encoding="utf-8")
+            assert mod.load_valid_ckpt(p_bad, prov) is None
+
+
 def test_blind_sha256_refusal() -> None:
     with tempfile.TemporaryDirectory() as td:
         for script in ("m1_runner.py", "m2_runner.py"):
@@ -239,5 +269,6 @@ if __name__ == "__main__":
     test_p4_parsimony_informative_display_and_lt4_leaves()
     test_m2_synthetic_parity_pre_blind_gate()
     test_protocol_manifest_table_consistency()
+    test_checkpoint_provenance_reuse_and_rejection()
     test_blind_sha256_refusal()
     print("ALL_V113_GUARD_UNIT_TESTS_PASSED")

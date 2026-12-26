@@ -1,7 +1,7 @@
 # Open Genomics Handoff Benchmark (`open-genomics-handoff-bench`)
 
 - **Principal Investigator / Owner:** Ruheng Wang (`@Ruheng-W`)
-- **Status:** **LOCAL PRE-UNBLINDING FREEZE v1.1.3 (NOT PUBLICLY PREREGISTERED; NO INDEPENDENT EXTERNAL TIMESTAMP; PENDING PI RELEASE REVIEW).** Frozen locally at `2026-12-26T05:06:00Z` under Ruheng Wang's delegated execution authorization (`2026-12-26T05:00:00Z`) strictly before downloading any blind dataset. Blind execution is code-gated via `--approved-protocol-sha256` bound to the byte SHA-256 of [PROTOCOL_v1.1.3.md](PROTOCOL_v1.1.3.md) (recorded separately from the local Git commit ID).
+- **Status:** **LOCAL PRE-UNBLINDING FREEZE v1.1.3 (NOT PUBLICLY PREREGISTERED; NO INDEPENDENT EXTERNAL TIMESTAMP; BLIND EXECUTION HELD PENDING STORAGE HEADROOM & PI REVIEW).** Frozen locally at `2026-12-26T05:13:00Z` under Ruheng Wang's delegated execution authorization (`2026-12-26T05:00:00Z`) strictly before downloading any blind dataset (`0` blind files downloaded). Blind execution is code-gated via `--approved-protocol-sha256` bound to the byte SHA-256 of [PROTOCOL_v1.1.3.md](PROTOCOL_v1.1.3.md) (recorded separately from the local Git commit ID).
 - **Frozen Protocol:** [PROTOCOL_v1.1.3.md](PROTOCOL_v1.1.3.md) (supersedes archived v1.0, v1.1, v1.1.1, and v1.1.2)
 - **Frozen Cohort Manifest:** [manifests/cohort_spec_v1.1.3.json](manifests/cohort_spec_v1.1.3.json)
 - **Executable Adjudication Engine:** [scripts/decide.py](scripts/decide.py)

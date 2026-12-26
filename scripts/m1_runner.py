@@ -59,6 +59,32 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def load_valid_ckpt(path: Path, expected_provenance: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Load a checkpoint ONLY when JSON is valid and _checkpoint_provenance matches exactly."""
+    if not path.is_file():
+        return None
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    if not isinstance(obj, dict) or obj.get("_checkpoint_provenance") != expected_provenance:
+        return None
+    out = dict(obj)
+    out.pop("_checkpoint_provenance", None)
+    return out
+
+
+def save_ckpt(path: Path, obj: Dict[str, Any], provenance: Dict[str, Any]) -> None:
+    """Atomically persist a provenance-stamped checkpoint."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(
+        json.dumps(dict(obj, _checkpoint_provenance=provenance), indent=2, allow_nan=False),
+        encoding="utf-8",
+    )
+    os.replace(tmp, path)
+
+
 def revcomp(seq: str) -> str:
     return seq.translate(COMP_TABLE)[::-1]
 
@@ -1216,18 +1242,13 @@ def _run_cohort(
     for idx, g in enumerate(genomes):
         acc = g["accession"]
         ckpt_path = ckpt_dir / f"{acc}.json"
-        if ckpt_path.is_file():
-            cached_obj = json.loads(ckpt_path.read_text(encoding="utf-8"))
-            if cached_obj.get("_checkpoint_provenance") == ckpt_provenance:
-                cached_obj.pop("_checkpoint_provenance", None)
-                results.append(cached_obj)
-                continue
+        cached_obj = load_valid_ckpt(ckpt_path, ckpt_provenance)
+        if cached_obj is not None:
+            results.append(cached_obj)
+            continue
         if acc in dl_errors:
             rec: Dict[str, Any] = {"accession": acc, "status": "unscorable", "error": dl_errors[acc]}
-            ckpt_path.write_text(
-                json.dumps(dict(rec, _checkpoint_provenance=ckpt_provenance), indent=2, allow_nan=False),
-                encoding="utf-8",
-            )
+            save_ckpt(ckpt_path, rec, ckpt_provenance)
             results.append(rec)
             continue
 
@@ -1255,10 +1276,7 @@ def _run_cohort(
         finally:
             shutil.rmtree(db_dir, ignore_errors=True)
             db_faa.unlink(missing_ok=True)
-        ckpt_path.write_text(
-            json.dumps(dict(res_g, _checkpoint_provenance=ckpt_provenance), indent=2, allow_nan=False),
-            encoding="utf-8",
-        )
+        save_ckpt(ckpt_path, res_g, ckpt_provenance)
         results.append(res_g)
 
     first_ok = next((g["accession"] for g in genomes if g["accession"] in dls), None)

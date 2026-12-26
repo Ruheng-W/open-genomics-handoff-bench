@@ -65,6 +65,32 @@ PARITY_TOL_NATS = 1e-6
 FIT_TIMEOUT_S = 600
 
 
+def load_valid_ckpt(path: Path, expected_provenance: Dict[str, Any]) -> Dict[str, Any] | None:
+    """Load a checkpoint ONLY when JSON is valid and _checkpoint_provenance matches exactly."""
+    if not path.is_file():
+        return None
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    if not isinstance(obj, dict) or obj.get("_checkpoint_provenance") != expected_provenance:
+        return None
+    out = dict(obj)
+    out.pop("_checkpoint_provenance", None)
+    return out
+
+
+def save_ckpt(path: Path, obj: Dict[str, Any], provenance: Dict[str, Any]) -> None:
+    """Atomically persist a provenance-stamped checkpoint."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(
+        json.dumps(dict(obj, _checkpoint_provenance=provenance), indent=2, allow_nan=False),
+        encoding="utf-8",
+    )
+    os.replace(tmp, path)
+
+
 def download_file(
     url: str,
     dest: Path,
@@ -911,18 +937,6 @@ def main() -> None:
     divergent_probe = None
     datasets_out: Dict[str, Any] = {}
 
-    def load_valid_ckpt(path: Path) -> Dict[str, Any] | None:
-        if not path.is_file():
-            return None
-        obj = json.loads(path.read_text(encoding="utf-8"))
-        if obj.get("_checkpoint_provenance") == ckpt_provenance:
-            obj.pop("_checkpoint_provenance", None)
-            return obj
-        return None
-
-    def save_ckpt(path: Path, obj: Dict[str, Any]) -> None:
-        path.write_text(json.dumps(dict(obj, _checkpoint_provenance=ckpt_provenance), indent=2, allow_nan=False), encoding="utf-8")
-
     if args.mode == "dryrun":
         print("[m2] Running Synthetic_Divergent_Timing (40 taxa x 15 kb) timing probe...", flush=True)
         divergent_probe = run_divergent_timing_probe(py_inst, arms, args.omp_threads)
@@ -932,18 +946,18 @@ def main() -> None:
         download_file(BANKSIA_URL, banksia_path, dl_log, dataset_id="Banksia_PosCtrl", expected_sha256=BANKSIA_SHA256)
         print("[m2] Evaluating Banksia_PosCtrl across 1.2.0 / 1.2.1 / 1.11.0...", flush=True)
         ckpt_p = ckpt_root / "Banksia_PosCtrl.json"
-        cached = load_valid_ckpt(ckpt_p)
+        cached = load_valid_ckpt(ckpt_p, ckpt_provenance)
         if cached is not None:
             datasets_out["Banksia_PosCtrl"] = cached
         else:
             ds_res = evaluate_dataset("Banksia_PosCtrl", banksia_path, py_inst, arms, omp_threads=args.omp_threads)
-            save_ckpt(ckpt_p, ds_res)
+            save_ckpt(ckpt_p, ds_res, ckpt_provenance)
             datasets_out["Banksia_PosCtrl"] = ds_res
     else:
         for entry in manifest["module2_blind_alignments"]:
             ds_id = entry["id"]
             ckpt_p = ckpt_root / f"{ds_id}.json"
-            cached = load_valid_ckpt(ckpt_p)
+            cached = load_valid_ckpt(ckpt_p, ckpt_provenance)
             if cached is not None:
                 datasets_out[ds_id] = cached
                 continue
@@ -960,7 +974,7 @@ def main() -> None:
                 ds_res = evaluate_dataset(ds_id, fpath, py_inst, arms, omp_threads=args.omp_threads)
             except Exception as exc:
                 ds_res = {"dataset_id": ds_id, "status": "unscorable_error", "error": f"{type(exc).__name__}: {exc}"}
-            save_ckpt(ckpt_p, ds_res)
+            save_ckpt(ckpt_p, ds_res, ckpt_provenance)
             datasets_out[ds_id] = ds_res
 
     payload = {
