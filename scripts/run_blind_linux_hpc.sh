@@ -22,7 +22,9 @@ if [[ -z "${FROZEN_SHA:-}" ]]; then
   exit 2
 fi
 
-mkdir -p "$WORK_ROOT"
+mkdir -p "$WORK_ROOT/pip_cache" "$WORK_ROOT/tmp"
+export PIP_CACHE_DIR="$WORK_ROOT/pip_cache"
+export TMPDIR="$WORK_ROOT/tmp"
 AVAIL_KB=$(df -Pk "$WORK_ROOT" | awk 'NR==2 {print $4}')
 if (( AVAIL_KB < 20971520 )); then
   echo "REFUSED: less than 20 GiB free at $WORK_ROOT (available=$((AVAIL_KB / 1048576)) GiB)." >&2
