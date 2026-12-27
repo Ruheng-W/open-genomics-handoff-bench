@@ -882,7 +882,7 @@ def evaluate_dataset(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Module 2 CLADON cross-release predictive & clade-stability runner (v1.1.3).")
-    ap.add_argument("--mode", choices=["dryrun", "blind"], required=True)
+    ap.add_argument("--mode", choices=["preflight", "dryrun", "blind"], required=True)
     ap.add_argument(
         "--approved-protocol-sha256",
         type=str,
@@ -937,7 +937,9 @@ def main() -> None:
     divergent_probe = None
     datasets_out: Dict[str, Any] = {}
 
-    if args.mode == "dryrun":
+    if args.mode == "preflight":
+        print("[m2] Preflight synthetic parity gate PASSED (0 real datasets downloaded).", flush=True)
+    elif args.mode == "dryrun":
         print("[m2] Running Synthetic_Divergent_Timing (40 taxa x 15 kb) timing probe...", flush=True)
         divergent_probe = run_divergent_timing_probe(py_inst, arms, args.omp_threads)
 
@@ -951,7 +953,8 @@ def main() -> None:
             datasets_out["Banksia_PosCtrl"] = cached
         else:
             ds_res = evaluate_dataset("Banksia_PosCtrl", banksia_path, py_inst, arms, omp_threads=args.omp_threads)
-            save_ckpt(ckpt_p, ds_res, ckpt_provenance)
+            if ds_res.get("status") == "ok":
+                save_ckpt(ckpt_p, ds_res, ckpt_provenance)
             datasets_out["Banksia_PosCtrl"] = ds_res
     else:
         for entry in manifest["module2_blind_alignments"]:
@@ -974,11 +977,17 @@ def main() -> None:
                 ds_res = evaluate_dataset(ds_id, fpath, py_inst, arms, omp_threads=args.omp_threads)
             except Exception as exc:
                 ds_res = {"dataset_id": ds_id, "status": "unscorable_error", "error": f"{type(exc).__name__}: {exc}"}
-            save_ckpt(ckpt_p, ds_res, ckpt_provenance)
+            if ds_res.get("status") == "ok":
+                save_ckpt(ckpt_p, ds_res, ckpt_provenance)
             datasets_out[ds_id] = ds_res
 
+    mode_name = {
+        "preflight": "preflight_synthetic_parity_only",
+        "dryrun": "dryrun_nonblind_only",
+        "blind": "blind_holdout_v1.1.3",
+    }[args.mode]
     payload = {
-        "mode": "dryrun_nonblind_only" if args.mode == "dryrun" else "blind_holdout_v1.1.3",
+        "mode": mode_name,
         "protocol_version": manifest["protocol_version"],
         "protocol_sha256": proto_sha,
         "script_hashes": script_hashes,

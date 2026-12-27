@@ -1248,7 +1248,6 @@ def _run_cohort(
             continue
         if acc in dl_errors:
             rec: Dict[str, Any] = {"accession": acc, "status": "unscorable", "error": dl_errors[acc]}
-            save_ckpt(ckpt_path, rec, ckpt_provenance)
             results.append(rec)
             continue
 
@@ -1276,7 +1275,8 @@ def _run_cohort(
         finally:
             shutil.rmtree(db_dir, ignore_errors=True)
             db_faa.unlink(missing_ok=True)
-        save_ckpt(ckpt_path, res_g, ckpt_provenance)
+        if res_g.get("status") == "ok":
+            save_ckpt(ckpt_path, res_g, ckpt_provenance)
         results.append(res_g)
 
     first_ok = next((g["accession"] for g in genomes if g["accession"] in dls), None)
