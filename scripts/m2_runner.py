@@ -367,8 +367,9 @@ def run_synthetic_probe(
         "arms": {},
     }
     for ver in arms:
-        stock = run_cladon_fit(py_stock[ver], tr_probe, capture_snapshot=False, support_seed=42, omp_threads=omp_threads, timeout_s=FIT_TIMEOUT_S)
-        inst = run_cladon_fit(py_inst[ver], tr_probe, capture_snapshot=True, support_seed=42, omp_threads=omp_threads, timeout_s=FIT_TIMEOUT_S)
+        # Pin wheel-vs-instrumented parity check to 1 thread so unordered OpenMP FP64 reductions in v1.2.x cannot add ~1e-10 jitter.
+        stock = run_cladon_fit(py_stock[ver], tr_probe, capture_snapshot=False, support_seed=42, omp_threads=1, timeout_s=FIT_TIMEOUT_S)
+        inst = run_cladon_fit(py_inst[ver], tr_probe, capture_snapshot=True, support_seed=42, omp_threads=1, timeout_s=FIT_TIMEOUT_S)
         snap = inst["snapshot"]
         expm_train = _score_snapshot_on_records(snap, tr_probe)
         expm_train_wrong_strand = _score_snapshot_on_records(snap, tr_probe, invert_rc_test=True)

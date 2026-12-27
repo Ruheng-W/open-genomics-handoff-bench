@@ -7,6 +7,10 @@ set -euo pipefail
 
 # Prefer system /usr/bin tools (avoids broken conda curl CAfile paths on HPC nodes)
 export PATH="/usr/bin:/usr/local/bin:/bin:$PATH"
+if [[ -f /opt/rh/gcc-toolset-14/enable ]]; then
+  # Match PyPI manylinux_2_28 GCC 14 toolchain when rebuilding instrumented CLADON native libraries
+  source /opt/rh/gcc-toolset-14/enable
+fi
 unset CURL_CA_BUNDLE SSL_CERT_FILE || true
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
