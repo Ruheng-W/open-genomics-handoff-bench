@@ -1,10 +1,20 @@
 # Open Genomics Handoff Benchmark (`open-genomics-handoff-bench`)
 
 - **Principal Investigator / Owner:** Ruheng Wang (`@Ruheng-W`)
-- **Status:** **LOCAL PRE-UNBLINDING FREEZE v1.1.3 (NOT PUBLICLY PREREGISTERED; NO INDEPENDENT EXTERNAL TIMESTAMP; BLIND EXECUTION HELD PENDING STORAGE HEADROOM & PI REVIEW).** Frozen locally at `2026-12-26T05:13:00Z` under Ruheng Wang's delegated execution authorization (`2026-12-26T05:00:00Z`) strictly before downloading any blind dataset (`0` blind files downloaded). Blind execution is code-gated via `--approved-protocol-sha256` bound to the byte SHA-256 of [PROTOCOL_v1.1.3.md](PROTOCOL_v1.1.3.md) (recorded separately from the local Git commit ID).
+- **Local status** · The blind run is complete. [Read the v1.1.3 report](REPORT_v1.1.3.md) or inspect its [machine-readable summary](results/report_summary_v113.json). PI review and release approval are pending. The protocol was frozen locally at `2026-12-26T05:13:00Z` under delegated authorization. There was no public preregistration or independent timestamp.
 - **Frozen Protocol:** [PROTOCOL_v1.1.3.md](PROTOCOL_v1.1.3.md) (supersedes archived v1.0, v1.1, v1.1.1, and v1.1.2)
 - **Frozen Cohort Manifest:** [manifests/cohort_spec_v1.1.3.json](manifests/cohort_spec_v1.1.3.json)
 - **Executable Adjudication Engine:** [scripts/decide.py](scripts/decide.py)
+
+## Reproduce the report offline
+
+The [reporting script](scripts/render_report.py) uses only the frozen cohort manifest and four results files. No sequence downloads or original pipeline installations are needed. See the [report](REPORT_v1.1.3.md#reproduction-and-disclosures) for the rendering environment and limitations.
+
+```sh
+python3.12 -B scripts/render_report.py --audit-only
+python3.12 -B scripts/render_report.py
+python3.12 -B scripts/render_report.py --check
+```
 
 ## Scope & Scientific Question
 
