@@ -6,6 +6,12 @@
 - **Frozen Cohort Manifest:** [manifests/cohort_spec_v1.1.3.json](manifests/cohort_spec_v1.1.3.json)
 - **Executable Adjudication Engine:** [scripts/decide.py](scripts/decide.py)
 
+## Follow-up · SCANSION 1.7.0 to 1.7.1
+
+[Non-blind comparison and Figure 4](FOLLOWUP_SCANSION_v1.7.1.md) · [Recomputed summary](results/retest_v171_summary.json)
+
+On the same ten assemblies, standalone plasmids with zero calls fell from 8/18 to 0/18 in both modes. Universal recall on full assemblies declined among loci with at least four identical protein translations. The [original v1.1.3 release](https://github.com/Ruheng-W/open-genomics-handoff-bench/releases/tag/v1.1.3) remains unchanged.
+
 ## Reproduce the report offline
 
 The [reporting script](scripts/render_report.py) uses only the frozen cohort manifest and four results files. No sequence downloads or original pipeline installations are needed. See the [report](REPORT_v1.1.3.md#reproduction-and-disclosures) for the rendering environment and limitations.
