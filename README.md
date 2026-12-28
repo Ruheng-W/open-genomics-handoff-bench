@@ -1,7 +1,7 @@
 # Open Genomics Handoff Benchmark (`open-genomics-handoff-bench`)
 
 - **Principal Investigator / Owner:** Ruheng Wang (`@Ruheng-W`)
-- **Local status** · The blind run is complete. [Read the v1.1.3 report](REPORT_v1.1.3.md) or inspect its [machine-readable summary](results/report_summary_v113.json). PI review and release approval are pending. The protocol was frozen locally at `2026-12-26T05:13:00Z` under delegated authorization. There was no public preregistration or independent timestamp.
+- **Public release v1.1.3** · [Read the report](REPORT_v1.1.3.md) or [download the derived summary](results/report_summary_v113.json). Module 1 covers ten bacterial assemblies with SCANSION 1.7.0 and PARALLAX 0.21.0. Module 2 compares three historical CLADON releases on seven alignments.
 - **Frozen Protocol:** [PROTOCOL_v1.1.3.md](PROTOCOL_v1.1.3.md) (supersedes archived v1.0, v1.1, v1.1.1, and v1.1.2)
 - **Frozen Cohort Manifest:** [manifests/cohort_spec_v1.1.3.json](manifests/cohort_spec_v1.1.3.json)
 - **Executable Adjudication Engine:** [scripts/decide.py](scripts/decide.py)
@@ -67,5 +67,9 @@ python3.12 scripts/decide.py --m1-json results/m1_blind_v113.json --m2-json resu
 
 ## Disclosures
 
-- **Governance & AI-Assistance Disclosure:** Drafted, audited, and locally frozen pre-unblinding by AI agents (Antigravity/Gemini and Codex, with earlier review input from Claude Code) under Ruheng Wang's delegated execution authorization (`2026-12-26T05:00:00Z`). No claim of public preregistration or independent external timestamp is made; Ruheng Wang reviews the full protocol and results prior to any public release, SciBoard post, or manuscript submission.
+- **Delegation and AI assistance** · Ruheng Wang authorized this delegated public release on 2026-12-27. Under his direction, AI assistants prepared and audited the protocol, executed the benchmark, and drafted and checked the report and release package. The team froze the protocol locally under delegated authorization before accessing the holdout data, without public preregistration or an independent timestamp. The investigator did not conduct a line-by-line review before unblinding or before release. The local freeze at `2026-12-26T05:13:00Z` records the earlier review plan. This disclosure describes the release as carried out. The original protocol and results remain unchanged.
 - **Competing-Interests Disclosure:** Ruheng Wang (`@Ruheng-W`) is an active external open-source contributor to the OpenEvidence repositories evaluated here (`scansion#1`, `cladon#2` credited in `cladon v1.2.1`, 12 merged PRs including `cladon#1`, and open PRs `scansion#12`, `cladon#19`, `parallax#33`). Because `parallax#33` previously identified order-dependence bugs in `--fast` kernels, Module 1 invariance checks are declared as non-blind contract audits.
+
+## License and data sources
+
+The original code and scripts in this repository are available under the [MIT License](LICENSE). The [cohort manifest](manifests/cohort_spec_v1.1.3.json) and results summarize public records identified by RefSeq accessions and Zenodo or Dryad identifiers. The repository contains no raw external sequence files. Please cite the original data deposits when using those data. The software license does not relicense third-party datasets or tools.

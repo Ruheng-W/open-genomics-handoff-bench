@@ -1,6 +1,6 @@
 # Plasmid gene calls and downstream recovery in ten bacterial assemblies
 
-**Open Genomics Handoff Benchmark · v1.1.3 · Local report for PI review**
+**Open Genomics Handoff Benchmark · v1.1.3 · Public release authorized 2026-12-27**
 
 SCANSION 1.7.0 universal made **zero calls on spiked shuffled controls and one call on spiked intergenic controls**. Both modes preserved the complete call multiset in three assembly checks. Input context still mattered. When run separately, the same **8 of 18 plasmids** received no calls in either mode. The comparative plasmid F1 result remained unresolved.
 
@@ -100,7 +100,9 @@ The single-thread synthetic probe gave exactly matching Newicks, reported likeli
 
 [Protocol](PROTOCOL_v1.1.3.md) · [Cohort and sources](manifests/cohort_spec_v1.1.3.json) · [Preflight](results/m2_preflight_v113.json) · [Module 1](results/m1_blind_v113.json) · [Module 2](results/m2_blind_v113.json) · [Frozen verdicts](results/blind_verdicts_v113.json) · [Derived summary](results/report_summary_v113.json)
 
-The protocol was frozen locally before holdout access under delegated authorization. This was a private freeze without a public preregistration or independent timestamp. The investigator did not conduct a line-by-line review before unblinding. AI assistants helped prepare and audit the protocol, run analyses, develop reporting code and draft this report. **PI review and approval for any public release remain pending.** The investigator has contributed code and reports to several evaluated projects. The assembly invariance checks are disclosed as non-blind contract checks. The leave-one-out analysis is post hoc. Neither changes the frozen decisions.
+Ruheng Wang authorized this delegated public release on 2026-12-27. Under his direction, AI assistants prepared and audited the protocol, executed the benchmark, and drafted and checked the report and release package. The team froze the protocol locally under delegated authorization before accessing the holdout data, without public preregistration or an independent timestamp. The investigator did not conduct a line-by-line review before unblinding or before release.
+
+The investigator has contributed to several evaluated projects. The assembly invariance checks are non-blind contract checks. The leave-one-out analysis is post hoc. Neither changes the frozen decisions. The archived protocol records the review plan in effect at the freeze. This disclosure describes the actual release authorization.
 
 The [renderer](scripts/render_report.py) verifies the five input digests at results commit `07ae0a7`. It recomputes contrasts, exact sign tests, omissions, fold totals and pruned tree comparisons, then checks the frozen decisions. It relies on archived annotations, recorded perturbation maxima, column-support counts and quartet counts. It cannot re-establish raw-data provenance, verify cluster execution or independently reconstruct those observations from summaries alone.
 
