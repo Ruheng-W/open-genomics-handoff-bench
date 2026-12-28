@@ -1,0 +1,1706 @@
+{
+  "protocol_version": "1.1.3",
+  "decide_py_sha256": "fd04c19a96c5976abc7bf473984d4d0b50337c5d64d415738846a3e01f059e0e",
+  "inputs": {
+    "m1_mode": "blind_holdout_v1.1.3",
+    "m1_sha256": "ecac2f1a63ffd752f966652b950e06ce49767d95de48100111d32df3b491b396",
+    "m2_mode": "blind_holdout_v1.1.3",
+    "m2_sha256": "ce9d8f92cd13f5ce525540b152c4c3d6bba644c14e6dd3b0e01b134f3ba61d70"
+  },
+  "P1": {
+    "is_dryrun_rehearsal_only": false,
+    "rule": {
+      "metric": "D_g = (F1_scansion(stratum) - F1_pyrodigal_single(stratum)) - (F1_scansion(primary_chr) - F1_pyrodigal_single(primary_chr))",
+      "precision_rule": "full_float64_before_display_rounding",
+      "primary_score_mode": "exact_stop_neutral_excluded",
+      "min_n_ref_cds": 20,
+      "min_eligible_genomes_for_verdict": 6,
+      "supported_rule": "n_eligible >= 6 AND median(D_g) < 0 AND n_neg > n_pos AND exact_two_sided_sign_p < 0.05"
+    },
+    "arms": {
+      "scansion_ab-initio": {
+        "P1_all_plasmids": {
+          "verdict": "UNRESOLVED",
+          "reason": "median D_g=-0.060105, 8/10 negative, exact sign p=0.1094 >= 0.05",
+          "n_eligible": 10,
+          "n_negative": 8,
+          "n_positive": 2,
+          "n_ties": 0,
+          "median_D_g": -0.06010511738345958,
+          "range_D_g": [
+            -0.27710847035330677,
+            0.021628061717277935
+          ],
+          "exact_two_sided_sign_p": 0.109375,
+          "per_genome": [
+            {
+              "accession": "GCF_000218855.1",
+              "n_ref_stratum": 182,
+              "f1_scansion_stratum": 0.9806094182825486,
+              "f1_pyrodigal_single_stratum": 0.9782608695652174,
+              "f1_scansion_chr": 0.9887886245556466,
+              "f1_pyrodigal_single_chr": 0.9877417597384909,
+              "D_g_vs_single": 0.0013016839001753766,
+              "D_g_vs_single_raw_sensitivity": 0.0011452567737371133,
+              "D_g_vs_meta_sensitivity": -0.0008524420129163435
+            },
+            {
+              "accession": "GCF_003176835.1",
+              "n_ref_stratum": 68,
+              "f1_scansion_stratum": 0.9538461538461539,
+              "f1_pyrodigal_single_stratum": 0.9428571428571428,
+              "f1_scansion_chr": 0.9760491299897647,
+              "f1_pyrodigal_single_chr": 0.9866881807180315,
+              "D_g_vs_single": 0.021628061717277935,
+              "D_g_vs_single_raw_sensitivity": 0.02784363544170121,
+              "D_g_vs_meta_sensitivity": 0.011161006892135394
+            },
+            {
+              "accession": "GCF_000014445.1",
+              "n_ref_stratum": 46,
+              "f1_scansion_stratum": 0.7816091954022988,
+              "f1_pyrodigal_single_stratum": 0.8444444444444444,
+              "f1_scansion_chr": 0.9858283947436227,
+              "f1_pyrodigal_single_chr": 0.9872253449156873,
+              "D_g_vs_single": -0.06143829887008112,
+              "D_g_vs_single_raw_sensitivity": -0.061108856100017706,
+              "D_g_vs_meta_sensitivity": -0.0962199605694386
+            },
+            {
+              "accession": "GCF_000146165.2",
+              "n_ref_stratum": 129,
+              "f1_scansion_stratum": 0.7850467289719627,
+              "f1_pyrodigal_single_stratum": 0.9578544061302682,
+              "f1_scansion_chr": 0.9577185368877869,
+              "f1_pyrodigal_single_chr": 0.983046800382044,
+              "D_g_vs_single": -0.14747941366404838,
+              "D_g_vs_single_raw_sensitivity": -0.09442857535082916,
+              "D_g_vs_meta_sensitivity": -0.15216573988761095
+            },
+            {
+              "accession": "GCF_008369605.1",
+              "n_ref_stratum": 62,
+              "f1_scansion_stratum": 0.6526315789473685,
+              "f1_pyrodigal_single_stratum": 0.9448818897637796,
+              "f1_scansion_chr": 0.971876255524307,
+              "f1_pyrodigal_single_chr": 0.9870180959874114,
+              "D_g_vs_single": -0.27710847035330677,
+              "D_g_vs_single_raw_sensitivity": -0.2700987094686227,
+              "D_g_vs_meta_sensitivity": -0.2591733753291666
+            },
+            {
+              "accession": "GCF_000092025.1",
+              "n_ref_stratum": 667,
+              "f1_scansion_stratum": 0.865843621399177,
+              "f1_pyrodigal_single_stratum": 0.9583333333333334,
+              "f1_scansion_chr": 0.9840326773115484,
+              "f1_pyrodigal_single_chr": 0.9869509281382098,
+              "D_g_vs_single": -0.08957146110749492,
+              "D_g_vs_single_raw_sensitivity": -0.08389246343555135,
+              "D_g_vs_meta_sensitivity": -0.08543367202734276
+            },
+            {
+              "accession": "GCF_037023865.1",
+              "n_ref_stratum": 2863,
+              "f1_scansion_stratum": 0.9435787211176786,
+              "f1_pyrodigal_single_stratum": 0.9732453092425295,
+              "f1_scansion_chr": 0.976835138387485,
+              "f1_pyrodigal_single_chr": 0.9869086581374591,
+              "D_g_vs_single": -0.019593068374876843,
+              "D_g_vs_single_raw_sensitivity": -0.01801966580720815,
+              "D_g_vs_meta_sensitivity": -0.014404370511495013
+            },
+            {
+              "accession": "GCF_000696675.2",
+              "n_ref_stratum": 491,
+              "f1_scansion_stratum": 0.9094781682641108,
+              "f1_pyrodigal_single_stratum": 0.915686274509804,
+              "f1_scansion_chr": 0.984034577048602,
+              "f1_pyrodigal_single_chr": 0.9882723612812881,
+              "D_g_vs_single": -0.0019703220130070642,
+              "D_g_vs_single_raw_sensitivity": 0.0001440323441433966,
+              "D_g_vs_meta_sensitivity": 0.0799893316673782
+            },
+            {
+              "accession": "GCF_020546685.1",
+              "n_ref_stratum": 166,
+              "f1_scansion_stratum": 0.8083623693379791,
+              "f1_pyrodigal_single_stratum": 0.9585798816568047,
+              "f1_scansion_chr": 0.979097479976558,
+              "f1_pyrodigal_single_chr": 0.9914827719705769,
+              "D_g_vs_single": -0.1378322203248068,
+              "D_g_vs_single_raw_sensitivity": -0.12485326895047677,
+              "D_g_vs_meta_sensitivity": -0.12858232019768645
+            },
+            {
+              "accession": "GCF_003324715.1",
+              "n_ref_stratum": 463,
+              "f1_scansion_stratum": 0.8881118881118881,
+              "f1_pyrodigal_single_stratum": 0.9543478260869566,
+              "f1_scansion_chr": 0.9809619238476954,
+              "f1_pyrodigal_single_chr": 0.9884259259259258,
+              "D_g_vs_single": -0.058771935896838046,
+              "D_g_vs_single_raw_sensitivity": -0.056054690178541255,
+              "D_g_vs_meta_sensitivity": -0.05047106794990397
+            }
+          ]
+        },
+        "P1a_small_plasmid": {
+          "verdict": "UNRESOLVED",
+          "reason": "median D_g=-0.060105, 6/8 negative, exact sign p=0.2891 >= 0.05",
+          "n_eligible": 8,
+          "n_negative": 6,
+          "n_positive": 2,
+          "n_ties": 0,
+          "median_D_g": -0.06010511738345958,
+          "range_D_g": [
+            -0.27710847035330677,
+            0.021628061717277935
+          ],
+          "exact_two_sided_sign_p": 0.2890625,
+          "per_genome": [
+            {
+              "accession": "GCF_000218855.1",
+              "n_ref_stratum": 182,
+              "f1_scansion_stratum": 0.9806094182825486,
+              "f1_pyrodigal_single_stratum": 0.9782608695652174,
+              "f1_scansion_chr": 0.9887886245556466,
+              "f1_pyrodigal_single_chr": 0.9877417597384909,
+              "D_g_vs_single": 0.0013016839001753766,
+              "D_g_vs_single_raw_sensitivity": 0.0011452567737371133,
+              "D_g_vs_meta_sensitivity": -0.0008524420129163435
+            },
+            {
+              "accession": "GCF_003176835.1",
+              "n_ref_stratum": 68,
+              "f1_scansion_stratum": 0.9538461538461539,
+              "f1_pyrodigal_single_stratum": 0.9428571428571428,
+              "f1_scansion_chr": 0.9760491299897647,
+              "f1_pyrodigal_single_chr": 0.9866881807180315,
+              "D_g_vs_single": 0.021628061717277935,
+              "D_g_vs_single_raw_sensitivity": 0.02784363544170121,
+              "D_g_vs_meta_sensitivity": 0.011161006892135394
+            },
+            {
+              "accession": "GCF_000014445.1",
+              "n_ref_stratum": 46,
+              "f1_scansion_stratum": 0.7816091954022988,
+              "f1_pyrodigal_single_stratum": 0.8444444444444444,
+              "f1_scansion_chr": 0.9858283947436227,
+              "f1_pyrodigal_single_chr": 0.9872253449156873,
+              "D_g_vs_single": -0.06143829887008112,
+              "D_g_vs_single_raw_sensitivity": -0.061108856100017706,
+              "D_g_vs_meta_sensitivity": -0.0962199605694386
+            },
+            {
+              "accession": "GCF_000146165.2",
+              "n_ref_stratum": 129,
+              "f1_scansion_stratum": 0.7850467289719627,
+              "f1_pyrodigal_single_stratum": 0.9578544061302682,
+              "f1_scansion_chr": 0.9577185368877869,
+              "f1_pyrodigal_single_chr": 0.983046800382044,
+              "D_g_vs_single": -0.14747941366404838,
+              "D_g_vs_single_raw_sensitivity": -0.09442857535082916,
+              "D_g_vs_meta_sensitivity": -0.15216573988761095
+            },
+            {
+              "accession": "GCF_008369605.1",
+              "n_ref_stratum": 62,
+              "f1_scansion_stratum": 0.6526315789473685,
+              "f1_pyrodigal_single_stratum": 0.9448818897637796,
+              "f1_scansion_chr": 0.971876255524307,
+              "f1_pyrodigal_single_chr": 0.9870180959874114,
+              "D_g_vs_single": -0.27710847035330677,
+              "D_g_vs_single_raw_sensitivity": -0.2700987094686227,
+              "D_g_vs_meta_sensitivity": -0.2591733753291666
+            },
+            {
+              "accession": "GCF_000696675.2",
+              "n_ref_stratum": 89,
+              "f1_scansion_stratum": 0.9364161849710984,
+              "f1_pyrodigal_single_stratum": 0.9513513513513513,
+              "f1_scansion_chr": 0.984034577048602,
+              "f1_pyrodigal_single_chr": 0.9882723612812881,
+              "D_g_vs_single": -0.01069738214756677,
+              "D_g_vs_single_raw_sensitivity": -0.011212233917512027,
+              "D_g_vs_meta_sensitivity": 0.03114896009597745
+            },
+            {
+              "accession": "GCF_020546685.1",
+              "n_ref_stratum": 166,
+              "f1_scansion_stratum": 0.8083623693379791,
+              "f1_pyrodigal_single_stratum": 0.9585798816568047,
+              "f1_scansion_chr": 0.979097479976558,
+              "f1_pyrodigal_single_chr": 0.9914827719705769,
+              "D_g_vs_single": -0.1378322203248068,
+              "D_g_vs_single_raw_sensitivity": -0.12485326895047677,
+              "D_g_vs_meta_sensitivity": -0.12858232019768645
+            },
+            {
+              "accession": "GCF_003324715.1",
+              "n_ref_stratum": 463,
+              "f1_scansion_stratum": 0.8881118881118881,
+              "f1_pyrodigal_single_stratum": 0.9543478260869566,
+              "f1_scansion_chr": 0.9809619238476954,
+              "f1_pyrodigal_single_chr": 0.9884259259259258,
+              "D_g_vs_single": -0.058771935896838046,
+              "D_g_vs_single_raw_sensitivity": -0.056054690178541255,
+              "D_g_vs_meta_sensitivity": -0.05047106794990397
+            }
+          ]
+        },
+        "P1b_plasmid_dgc_ge3": {
+          "verdict": "DESCRIPTIVE_ONLY",
+          "reason": "structurally_descriptive_only (cohort max metadata-eligible <= 5 < 6; observed n_eligible=3)",
+          "n_eligible": 3,
+          "n_negative": 3,
+          "n_positive": 0,
+          "n_ties": 0,
+          "median_D_g": -0.1378322203248068,
+          "range_D_g": [
+            -0.27710847035330677,
+            -0.11337856998385376
+          ],
+          "exact_two_sided_sign_p": 0.25,
+          "per_genome": [
+            {
+              "accession": "GCF_008369605.1",
+              "n_ref_stratum": 62,
+              "f1_scansion_stratum": 0.6526315789473685,
+              "f1_pyrodigal_single_stratum": 0.9448818897637796,
+              "f1_scansion_chr": 0.971876255524307,
+              "f1_pyrodigal_single_chr": 0.9870180959874114,
+              "D_g_vs_single": -0.27710847035330677,
+              "D_g_vs_single_raw_sensitivity": -0.2700987094686227,
+              "D_g_vs_meta_sensitivity": -0.2591733753291666
+            },
+            {
+              "accession": "GCF_020546685.1",
+              "n_ref_stratum": 166,
+              "f1_scansion_stratum": 0.8083623693379791,
+              "f1_pyrodigal_single_stratum": 0.9585798816568047,
+              "f1_scansion_chr": 0.979097479976558,
+              "f1_pyrodigal_single_chr": 0.9914827719705769,
+              "D_g_vs_single": -0.1378322203248068,
+              "D_g_vs_single_raw_sensitivity": -0.12485326895047677,
+              "D_g_vs_meta_sensitivity": -0.12858232019768645
+            },
+            {
+              "accession": "GCF_003324715.1",
+              "n_ref_stratum": 249,
+              "f1_scansion_stratum": 0.8181818181818182,
+              "f1_pyrodigal_single_stratum": 0.9390243902439024,
+              "f1_scansion_chr": 0.9809619238476954,
+              "f1_pyrodigal_single_chr": 0.9884259259259258,
+              "D_g_vs_single": -0.11337856998385376,
+              "D_g_vs_single_raw_sensitivity": -0.11370983773776044,
+              "D_g_vs_meta_sensitivity": -0.10289145884912576
+            }
+          ]
+        }
+      },
+      "scansion_universal": {
+        "P1_all_plasmids": {
+          "verdict": "UNRESOLVED",
+          "reason": "median D_g=-0.013546, 8/10 negative, exact sign p=0.1094 >= 0.05",
+          "n_eligible": 10,
+          "n_negative": 8,
+          "n_positive": 2,
+          "n_ties": 0,
+          "median_D_g": -0.013546163820840007,
+          "range_D_g": [
+            -0.047854551033773896,
+            0.005135012852904075
+          ],
+          "exact_two_sided_sign_p": 0.109375,
+          "per_genome": [
+            {
+              "accession": "GCF_000218855.1",
+              "n_ref_stratum": 182,
+              "f1_scansion_stratum": 0.9803921568627451,
+              "f1_pyrodigal_single_stratum": 0.9782608695652174,
+              "f1_scansion_chr": 0.9874741913282863,
+              "f1_pyrodigal_single_chr": 0.9877417597384909,
+              "D_g_vs_single": 0.0023988557077322392,
+              "D_g_vs_single_raw_sensitivity": 0.0047441874384930305,
+              "D_g_vs_meta_sensitivity": 0.00024472979464051914
+            },
+            {
+              "accession": "GCF_003176835.1",
+              "n_ref_stratum": 68,
+              "f1_scansion_stratum": 0.9384615384615386,
+              "f1_pyrodigal_single_stratum": 0.9428571428571428,
+              "f1_scansion_chr": 0.9877450980392158,
+              "f1_pyrodigal_single_chr": 0.9866881807180315,
+              "D_g_vs_single": -0.005452521716788561,
+              "D_g_vs_single_raw_sensitivity": 0.007894894572787026,
+              "D_g_vs_meta_sensitivity": -0.015919576541931102
+            },
+            {
+              "accession": "GCF_000014445.1",
+              "n_ref_stratum": 46,
+              "f1_scansion_stratum": 0.7948717948717949,
+              "f1_pyrodigal_single_stratum": 0.8444444444444444,
+              "f1_scansion_chr": 0.9855072463768116,
+              "f1_pyrodigal_single_chr": 0.9872253449156873,
+              "D_g_vs_single": -0.047854551033773896,
+              "D_g_vs_single_raw_sensitivity": -0.041012811835361984,
+              "D_g_vs_meta_sensitivity": -0.08263621273313138
+            },
+            {
+              "accession": "GCF_000146165.2",
+              "n_ref_stratum": 129,
+              "f1_scansion_stratum": 0.9294605809128631,
+              "f1_pyrodigal_single_stratum": 0.9578544061302682,
+              "f1_scansion_chr": 0.9818137434395215,
+              "f1_pyrodigal_single_chr": 0.983046800382044,
+              "D_g_vs_single": -0.027160768274882674,
+              "D_g_vs_single_raw_sensitivity": -0.002838603366560166,
+              "D_g_vs_meta_sensitivity": -0.03184709449844525
+            },
+            {
+              "accession": "GCF_008369605.1",
+              "n_ref_stratum": 62,
+              "f1_scansion_stratum": 0.896551724137931,
+              "f1_pyrodigal_single_stratum": 0.9448818897637796,
+              "f1_scansion_chr": 0.9854436689930209,
+              "f1_pyrodigal_single_chr": 0.9870180959874114,
+              "D_g_vs_single": -0.0467557386314581,
+              "D_g_vs_single_raw_sensitivity": -0.03953408164021277,
+              "D_g_vs_meta_sensitivity": -0.028820643607317953
+            },
+            {
+              "accession": "GCF_000092025.1",
+              "n_ref_stratum": 667,
+              "f1_scansion_stratum": 0.9555728760717069,
+              "f1_pyrodigal_single_stratum": 0.9583333333333334,
+              "f1_scansion_chr": 0.9899403874813711,
+              "f1_pyrodigal_single_chr": 0.9869509281382098,
+              "D_g_vs_single": -0.0057499166047877415,
+              "D_g_vs_single_raw_sensitivity": -0.0010525239376570905,
+              "D_g_vs_meta_sensitivity": -0.001612127524635576
+            },
+            {
+              "accession": "GCF_037023865.1",
+              "n_ref_stratum": 2863,
+              "f1_scansion_stratum": 0.9723065928175808,
+              "f1_pyrodigal_single_stratum": 0.9732453092425295,
+              "f1_scansion_chr": 0.9864498644986449,
+              "f1_pyrodigal_single_chr": 0.9869086581374591,
+              "D_g_vs_single": -0.00047992278613451234,
+              "D_g_vs_single_raw_sensitivity": 0.0018794040966005898,
+              "D_g_vs_meta_sensitivity": 0.004708775077247318
+            },
+            {
+              "accession": "GCF_000696675.2",
+              "n_ref_stratum": 491,
+              "f1_scansion_stratum": 0.9202185792349726,
+              "f1_pyrodigal_single_stratum": 0.915686274509804,
+              "f1_scansion_chr": 0.9876696531535527,
+              "f1_pyrodigal_single_chr": 0.9882723612812881,
+              "D_g_vs_single": 0.005135012852904075,
+              "D_g_vs_single_raw_sensitivity": 0.00827185894836846,
+              "D_g_vs_meta_sensitivity": 0.08709466653328934
+            },
+            {
+              "accession": "GCF_020546685.1",
+              "n_ref_stratum": 166,
+              "f1_scansion_stratum": 0.9333333333333333,
+              "f1_pyrodigal_single_stratum": 0.9585798816568047,
+              "f1_scansion_chr": 0.9910575427682737,
+              "f1_pyrodigal_single_chr": 0.9914827719705769,
+              "D_g_vs_single": -0.02482131912116825,
+              "D_g_vs_single_raw_sensitivity": -0.025681122219557984,
+              "D_g_vs_meta_sensitivity": -0.015571418994047903
+            },
+            {
+              "accession": "GCF_003324715.1",
+              "n_ref_stratum": 463,
+              "f1_scansion_stratum": 0.9293849658314352,
+              "f1_pyrodigal_single_stratum": 0.9543478260869566,
+              "f1_scansion_chr": 0.9848054767072967,
+              "f1_pyrodigal_single_chr": 0.9884259259259258,
+              "D_g_vs_single": -0.021342411036892273,
+              "D_g_vs_single_raw_sensitivity": -0.018166619963387864,
+              "D_g_vs_meta_sensitivity": -0.013041543089958196
+            }
+          ]
+        },
+        "P1a_small_plasmid": {
+          "verdict": "UNRESOLVED",
+          "reason": "median D_g=-0.023082, 6/8 negative, exact sign p=0.2891 >= 0.05",
+          "n_eligible": 8,
+          "n_negative": 6,
+          "n_positive": 2,
+          "n_ties": 0,
+          "median_D_g": -0.02308186507903026,
+          "range_D_g": [
+            -0.047854551033773896,
+            0.008788929030719483
+          ],
+          "exact_two_sided_sign_p": 0.2890625,
+          "per_genome": [
+            {
+              "accession": "GCF_000218855.1",
+              "n_ref_stratum": 182,
+              "f1_scansion_stratum": 0.9803921568627451,
+              "f1_pyrodigal_single_stratum": 0.9782608695652174,
+              "f1_scansion_chr": 0.9874741913282863,
+              "f1_pyrodigal_single_chr": 0.9877417597384909,
+              "D_g_vs_single": 0.0023988557077322392,
+              "D_g_vs_single_raw_sensitivity": 0.0047441874384930305,
+              "D_g_vs_meta_sensitivity": 0.00024472979464051914
+            },
+            {
+              "accession": "GCF_003176835.1",
+              "n_ref_stratum": 68,
+              "f1_scansion_stratum": 0.9384615384615386,
+              "f1_pyrodigal_single_stratum": 0.9428571428571428,
+              "f1_scansion_chr": 0.9877450980392158,
+              "f1_pyrodigal_single_chr": 0.9866881807180315,
+              "D_g_vs_single": -0.005452521716788561,
+              "D_g_vs_single_raw_sensitivity": 0.007894894572787026,
+              "D_g_vs_meta_sensitivity": -0.015919576541931102
+            },
+            {
+              "accession": "GCF_000014445.1",
+              "n_ref_stratum": 46,
+              "f1_scansion_stratum": 0.7948717948717949,
+              "f1_pyrodigal_single_stratum": 0.8444444444444444,
+              "f1_scansion_chr": 0.9855072463768116,
+              "f1_pyrodigal_single_chr": 0.9872253449156873,
+              "D_g_vs_single": -0.047854551033773896,
+              "D_g_vs_single_raw_sensitivity": -0.041012811835361984,
+              "D_g_vs_meta_sensitivity": -0.08263621273313138
+            },
+            {
+              "accession": "GCF_000146165.2",
+              "n_ref_stratum": 129,
+              "f1_scansion_stratum": 0.9294605809128631,
+              "f1_pyrodigal_single_stratum": 0.9578544061302682,
+              "f1_scansion_chr": 0.9818137434395215,
+              "f1_pyrodigal_single_chr": 0.983046800382044,
+              "D_g_vs_single": -0.027160768274882674,
+              "D_g_vs_single_raw_sensitivity": -0.002838603366560166,
+              "D_g_vs_meta_sensitivity": -0.03184709449844525
+            },
+            {
+              "accession": "GCF_008369605.1",
+              "n_ref_stratum": 62,
+              "f1_scansion_stratum": 0.896551724137931,
+              "f1_pyrodigal_single_stratum": 0.9448818897637796,
+              "f1_scansion_chr": 0.9854436689930209,
+              "f1_pyrodigal_single_chr": 0.9870180959874114,
+              "D_g_vs_single": -0.0467557386314581,
+              "D_g_vs_single_raw_sensitivity": -0.03953408164021277,
+              "D_g_vs_meta_sensitivity": -0.028820643607317953
+            },
+            {
+              "accession": "GCF_000696675.2",
+              "n_ref_stratum": 89,
+              "f1_scansion_stratum": 0.9595375722543353,
+              "f1_pyrodigal_single_stratum": 0.9513513513513513,
+              "f1_scansion_chr": 0.9876696531535527,
+              "f1_pyrodigal_single_chr": 0.9882723612812881,
+              "D_g_vs_single": 0.008788929030719483,
+              "D_g_vs_single_raw_sensitivity": 0.008255068325492387,
+              "D_g_vs_meta_sensitivity": 0.050635271274263705
+            },
+            {
+              "accession": "GCF_020546685.1",
+              "n_ref_stratum": 166,
+              "f1_scansion_stratum": 0.9333333333333333,
+              "f1_pyrodigal_single_stratum": 0.9585798816568047,
+              "f1_scansion_chr": 0.9910575427682737,
+              "f1_pyrodigal_single_chr": 0.9914827719705769,
+              "D_g_vs_single": -0.02482131912116825,
+              "D_g_vs_single_raw_sensitivity": -0.025681122219557984,
+              "D_g_vs_meta_sensitivity": -0.015571418994047903
+            },
+            {
+              "accession": "GCF_003324715.1",
+              "n_ref_stratum": 463,
+              "f1_scansion_stratum": 0.9293849658314352,
+              "f1_pyrodigal_single_stratum": 0.9543478260869566,
+              "f1_scansion_chr": 0.9848054767072967,
+              "f1_pyrodigal_single_chr": 0.9884259259259258,
+              "D_g_vs_single": -0.021342411036892273,
+              "D_g_vs_single_raw_sensitivity": -0.018166619963387864,
+              "D_g_vs_meta_sensitivity": -0.013041543089958196
+            }
+          ]
+        },
+        "P1b_plasmid_dgc_ge3": {
+          "verdict": "DESCRIPTIVE_ONLY",
+          "reason": "structurally_descriptive_only (cohort max metadata-eligible <= 5 < 6; observed n_eligible=3)",
+          "n_eligible": 3,
+          "n_negative": 3,
+          "n_positive": 0,
+          "n_ties": 0,
+          "median_D_g": -0.046515052136384405,
+          "range_D_g": [
+            -0.0467557386314581,
+            -0.02482131912116825
+          ],
+          "exact_two_sided_sign_p": 0.25,
+          "per_genome": [
+            {
+              "accession": "GCF_008369605.1",
+              "n_ref_stratum": 62,
+              "f1_scansion_stratum": 0.896551724137931,
+              "f1_pyrodigal_single_stratum": 0.9448818897637796,
+              "f1_scansion_chr": 0.9854436689930209,
+              "f1_pyrodigal_single_chr": 0.9870180959874114,
+              "D_g_vs_single": -0.0467557386314581,
+              "D_g_vs_single_raw_sensitivity": -0.03953408164021277,
+              "D_g_vs_meta_sensitivity": -0.028820643607317953
+            },
+            {
+              "accession": "GCF_020546685.1",
+              "n_ref_stratum": 166,
+              "f1_scansion_stratum": 0.9333333333333333,
+              "f1_pyrodigal_single_stratum": 0.9585798816568047,
+              "f1_scansion_chr": 0.9910575427682737,
+              "f1_pyrodigal_single_chr": 0.9914827719705769,
+              "D_g_vs_single": -0.02482131912116825,
+              "D_g_vs_single_raw_sensitivity": -0.025681122219557984,
+              "D_g_vs_meta_sensitivity": -0.015571418994047903
+            },
+            {
+              "accession": "GCF_003324715.1",
+              "n_ref_stratum": 249,
+              "f1_scansion_stratum": 0.8888888888888888,
+              "f1_pyrodigal_single_stratum": 0.9390243902439024,
+              "f1_scansion_chr": 0.9848054767072967,
+              "f1_pyrodigal_single_chr": 0.9884259259259258,
+              "D_g_vs_single": -0.046515052136384405,
+              "D_g_vs_single_raw_sensitivity": -0.04449260894717011,
+              "D_g_vs_meta_sensitivity": -0.036027941001656405
+            }
+          ]
+        }
+      }
+    },
+    "plasmid_isolation_summary": {
+      "scansion_ab-initio": {
+        "n_plasmids_total": 18,
+        "n_single_plasmid_zero_predicted_calls": 8,
+        "n_nonzero_plasmids": 10,
+        "mean_nonzero_single_recall": 0.8576131950238127,
+        "mean_nonzero_joint_recall": 0.8579637699265926,
+        "all_plasmids_no_chr_vs_full_assembly": [
+          {
+            "accession": "GCF_000218855.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.967032967032967,
+            "full_assembly_recall": 0.9725274725274725
+          },
+          {
+            "accession": "GCF_003176835.1",
+            "same_as_single": true,
+            "all_plasmids_no_chr_recall": 0.0,
+            "full_assembly_recall": 0.9117647058823529
+          },
+          {
+            "accession": "GCF_000014445.1",
+            "same_as_single": true,
+            "all_plasmids_no_chr_recall": 0.0,
+            "full_assembly_recall": 0.7391304347826086
+          },
+          {
+            "accession": "GCF_000146165.2",
+            "same_as_single": true,
+            "all_plasmids_no_chr_recall": 0.0,
+            "full_assembly_recall": 0.6511627906976745
+          },
+          {
+            "accession": "GCF_008369605.1",
+            "same_as_single": true,
+            "all_plasmids_no_chr_recall": 0.0,
+            "full_assembly_recall": 0.5
+          },
+          {
+            "accession": "GCF_000092025.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.9070464767616192,
+            "full_assembly_recall": 0.7886056971514243
+          },
+          {
+            "accession": "GCF_037023865.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.9472581208522529,
+            "full_assembly_recall": 0.9200139713587147
+          },
+          {
+            "accession": "GCF_000696675.2",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.9124236252545825,
+            "full_assembly_recall": 0.869653767820774
+          },
+          {
+            "accession": "GCF_020546685.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.8734939759036144,
+            "full_assembly_recall": 0.6987951807228916
+          },
+          {
+            "accession": "GCF_003324715.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.8207343412526998,
+            "full_assembly_recall": 0.8228941684665226
+          }
+        ]
+      },
+      "scansion_universal": {
+        "n_plasmids_total": 18,
+        "n_single_plasmid_zero_predicted_calls": 8,
+        "n_nonzero_plasmids": 10,
+        "mean_nonzero_single_recall": 0.9314359841629135,
+        "mean_nonzero_joint_recall": 0.9151584145118017,
+        "all_plasmids_no_chr_vs_full_assembly": [
+          {
+            "accession": "GCF_000218855.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.967032967032967,
+            "full_assembly_recall": 0.9615384615384616
+          },
+          {
+            "accession": "GCF_003176835.1",
+            "same_as_single": true,
+            "all_plasmids_no_chr_recall": 0.0,
+            "full_assembly_recall": 0.8970588235294118
+          },
+          {
+            "accession": "GCF_000014445.1",
+            "same_as_single": true,
+            "all_plasmids_no_chr_recall": 0.0,
+            "full_assembly_recall": 0.6739130434782609
+          },
+          {
+            "accession": "GCF_000146165.2",
+            "same_as_single": true,
+            "all_plasmids_no_chr_recall": 0.0,
+            "full_assembly_recall": 0.8682170542635659
+          },
+          {
+            "accession": "GCF_008369605.1",
+            "same_as_single": true,
+            "all_plasmids_no_chr_recall": 0.0,
+            "full_assembly_recall": 0.8387096774193549
+          },
+          {
+            "accession": "GCF_000092025.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.9550224887556222,
+            "full_assembly_recall": 0.9190404797601199
+          },
+          {
+            "accession": "GCF_037023865.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.9549423681453021,
+            "full_assembly_recall": 0.9504016765630457
+          },
+          {
+            "accession": "GCF_000696675.2",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.8716904276985743,
+            "full_assembly_recall": 0.8574338085539714
+          },
+          {
+            "accession": "GCF_020546685.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.9759036144578314,
+            "full_assembly_recall": 0.8855421686746988
+          },
+          {
+            "accession": "GCF_003324715.1",
+            "same_as_single": false,
+            "all_plasmids_no_chr_recall": 0.9330453563714903,
+            "full_assembly_recall": 0.8812095032397408
+          }
+        ]
+      }
+    }
+  },
+  "P2": {
+    "is_dryrun_rehearsal_only": false,
+    "rule": {
+      "primary_confirmatory_test": "exact two-sided sign test across independent genomes on Delta_R_g = ((tiled_only_cr - whole_only_cr)/n_cr) - ((tiled_only_nc - whole_only_nc)/n_nc)",
+      "eligibility": "genome status == ok AND n_missed_censor_risk >= 1 AND n_missed_non_censored >= 1",
+      "min_eligible_genomes": 6,
+      "supported_rule": "n_eligible >= 6 AND median(Delta_R_g) > 0 AND n_pos > n_neg AND exact_two_sided_sign_p < 0.05",
+      "pooled_locus_mcnemar_role": "descriptive_only_loci_clustered_by_target_and_replicon"
+    },
+    "callers": {
+      "scansion_universal": {
+        "verdict": "SUPPORTED",
+        "reason": "cluster-aware genome median Delta_R_g=+0.3224, 8/10 positive, exact sign p=0.03906",
+        "cluster_aware_genome_inference": {
+          "n_eligible_genomes": 10,
+          "n_positive": 8,
+          "n_negative": 1,
+          "n_ties": 1,
+          "median_delta_R_g": 0.3223739495798319,
+          "exact_two_sided_sign_p": 0.0390625,
+          "per_genome": [
+            {
+              "accession": "GCF_000218855.1",
+              "n_missed_cr": 1,
+              "cr_tiled_vs_whole": [
+                0,
+                0
+              ],
+              "rate_cr": 0.0,
+              "n_missed_nc": 6,
+              "nc_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_nc": 0.16666666666666666,
+              "delta_R_g": -0.16666666666666666
+            },
+            {
+              "accession": "GCF_003176835.1",
+              "n_missed_cr": 2,
+              "cr_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_cr": 0.5,
+              "n_missed_nc": 10,
+              "nc_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_nc": 0.1,
+              "delta_R_g": 0.4
+            },
+            {
+              "accession": "GCF_000014445.1",
+              "n_missed_cr": 3,
+              "cr_tiled_vs_whole": [
+                2,
+                0
+              ],
+              "rate_cr": 0.6666666666666666,
+              "n_missed_nc": 12,
+              "nc_tiled_vs_whole": [
+                0,
+                0
+              ],
+              "rate_nc": 0.0,
+              "delta_R_g": 0.6666666666666666
+            },
+            {
+              "accession": "GCF_000146165.2",
+              "n_missed_cr": 9,
+              "cr_tiled_vs_whole": [
+                4,
+                0
+              ],
+              "rate_cr": 0.4444444444444444,
+              "n_missed_nc": 33,
+              "nc_tiled_vs_whole": [
+                6,
+                0
+              ],
+              "rate_nc": 0.18181818181818182,
+              "delta_R_g": 0.2626262626262626
+            },
+            {
+              "accession": "GCF_008369605.1",
+              "n_missed_cr": 5,
+              "cr_tiled_vs_whole": [
+                0,
+                0
+              ],
+              "rate_cr": 0.0,
+              "n_missed_nc": 31,
+              "nc_tiled_vs_whole": [
+                0,
+                0
+              ],
+              "rate_nc": 0.0,
+              "delta_R_g": 0.0
+            },
+            {
+              "accession": "GCF_000092025.1",
+              "n_missed_cr": 2,
+              "cr_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_cr": 0.5,
+              "n_missed_nc": 50,
+              "nc_tiled_vs_whole": [
+                4,
+                0
+              ],
+              "rate_nc": 0.08,
+              "delta_R_g": 0.42
+            },
+            {
+              "accession": "GCF_037023865.1",
+              "n_missed_cr": 10,
+              "cr_tiled_vs_whole": [
+                3,
+                0
+              ],
+              "rate_cr": 0.3,
+              "n_missed_nc": 40,
+              "nc_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_nc": 0.025,
+              "delta_R_g": 0.27499999999999997
+            },
+            {
+              "accession": "GCF_000696675.2",
+              "n_missed_cr": 12,
+              "cr_tiled_vs_whole": [
+                3,
+                0
+              ],
+              "rate_cr": 0.25,
+              "n_missed_nc": 39,
+              "nc_tiled_vs_whole": [
+                3,
+                0
+              ],
+              "rate_nc": 0.07692307692307693,
+              "delta_R_g": 0.17307692307692307
+            },
+            {
+              "accession": "GCF_020546685.1",
+              "n_missed_cr": 7,
+              "cr_tiled_vs_whole": [
+                3,
+                0
+              ],
+              "rate_cr": 0.42857142857142855,
+              "n_missed_nc": 17,
+              "nc_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_nc": 0.058823529411764705,
+              "delta_R_g": 0.36974789915966383
+            },
+            {
+              "accession": "GCF_003324715.1",
+              "n_missed_cr": 6,
+              "cr_tiled_vs_whole": [
+                5,
+                0
+              ],
+              "rate_cr": 0.8333333333333334,
+              "n_missed_nc": 42,
+              "nc_tiled_vs_whole": [
+                2,
+                0
+              ],
+              "rate_nc": 0.047619047619047616,
+              "delta_R_g": 0.7857142857142858
+            }
+          ]
+        },
+        "descriptive_pooled_loci_only": {
+          "censor_risk_mcnemar_p_descriptive": 4.76837158203125e-07,
+          "non_censored_mcnemar_p_descriptive": 3.814697265625e-06,
+          "censor_risk_pooled_net_gain_rate": 0.38596491228070173,
+          "non_censored_pooled_net_gain_rate": 0.06785714285714285,
+          "pooled_2x2_tables": {
+            "all": {
+              "n_missed": 337,
+              "both": 189,
+              "tiled_only": 41,
+              "whole_only": 0,
+              "neither": 107,
+              "whole_total": 189,
+              "tiled_total": 230
+            },
+            "censor_risk": {
+              "n_missed": 57,
+              "both": 12,
+              "tiled_only": 22,
+              "whole_only": 0,
+              "neither": 23,
+              "whole_total": 12,
+              "tiled_total": 34
+            },
+            "non_censored": {
+              "n_missed": 280,
+              "both": 177,
+              "tiled_only": 19,
+              "whole_only": 0,
+              "neither": 84,
+              "whole_total": 177,
+              "tiled_total": 196
+            },
+            "accessory_plasmid": {
+              "n_missed": 112,
+              "both": 51,
+              "tiled_only": 13,
+              "whole_only": 0,
+              "neither": 48,
+              "whole_total": 51,
+              "tiled_total": 64
+            },
+            "accessory_censor_risk": {
+              "n_missed": 15,
+              "both": 5,
+              "tiled_only": 3,
+              "whole_only": 0,
+              "neither": 7,
+              "whole_total": 5,
+              "tiled_total": 8
+            },
+            "accessory_non_censored": {
+              "n_missed": 97,
+              "both": 46,
+              "tiled_only": 10,
+              "whole_only": 0,
+              "neither": 41,
+              "whole_total": 46,
+              "tiled_total": 56
+            },
+            "chromosome_censor_risk": {
+              "n_missed": 42,
+              "both": 7,
+              "tiled_only": 19,
+              "whole_only": 0,
+              "neither": 16,
+              "whole_total": 7,
+              "tiled_total": 26
+            },
+            "chromosome_non_censored": {
+              "n_missed": 183,
+              "both": 131,
+              "tiled_only": 9,
+              "whole_only": 0,
+              "neither": 43,
+              "whole_total": 131,
+              "tiled_total": 140
+            }
+          }
+        }
+      },
+      "scansion_ab-initio": {
+        "verdict": "SUPPORTED",
+        "reason": "cluster-aware genome median Delta_R_g=+0.2910, 9/10 positive, exact sign p=0.02148",
+        "cluster_aware_genome_inference": {
+          "n_eligible_genomes": 10,
+          "n_positive": 9,
+          "n_negative": 1,
+          "n_ties": 0,
+          "median_delta_R_g": 0.2910344041922989,
+          "exact_two_sided_sign_p": 0.021484375,
+          "per_genome": [
+            {
+              "accession": "GCF_000218855.1",
+              "n_missed_cr": 1,
+              "cr_tiled_vs_whole": [
+                0,
+                0
+              ],
+              "rate_cr": 0.0,
+              "n_missed_nc": 6,
+              "nc_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_nc": 0.16666666666666666,
+              "delta_R_g": -0.16666666666666666
+            },
+            {
+              "accession": "GCF_003176835.1",
+              "n_missed_cr": 4,
+              "cr_tiled_vs_whole": [
+                2,
+                0
+              ],
+              "rate_cr": 0.5,
+              "n_missed_nc": 12,
+              "nc_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_nc": 0.08333333333333333,
+              "delta_R_g": 0.4166666666666667
+            },
+            {
+              "accession": "GCF_000014445.1",
+              "n_missed_cr": 4,
+              "cr_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_cr": 0.25,
+              "n_missed_nc": 13,
+              "nc_tiled_vs_whole": [
+                1,
+                0
+              ],
+              "rate_nc": 0.07692307692307693,
+              "delta_R_g": 0.17307692307692307
+            },
+            {
+              "accession": "GCF_000146165.2",
+              "n_missed_cr": 75,
+              "cr_tiled_vs_whole": [
+                20,
+                0
+              ],
+              "rate_cr": 0.26666666666666666,
+              "n_missed_nc": 48,
+              "nc_tiled_vs_whole": [
+                9,
+                0
+              ],
+              "rate_nc": 0.1875,
+              "delta_R_g": 0.07916666666666666
+            },
+            {
+              "accession": "GCF_008369605.1",
+              "n_missed_cr": 20,
+              "cr_tiled_vs_whole": [
+                9,
+                0
+              ],
+              "rate_cr": 0.45,
+              "n_missed_nc": 77,
+              "nc_tiled_vs_whole": [
+                8,
+                0
+              ],
+              "rate_nc": 0.1038961038961039,
+              "delta_R_g": 0.34610389610389614
+            },
+            {
+              "accession": "GCF_000092025.1",
+              "n_missed_cr": 20,
+              "cr_tiled_vs_whole": [
+                7,
+                0
+              ],
+              "rate_cr": 0.35,
+              "n_missed_nc": 114,
+              "nc_tiled_vs_whole": [
+                14,
+                1
+              ],
+              "rate_nc": 0.11403508771929824,
+              "delta_R_g": 0.23596491228070174
+            },
+            {
+              "accession": "GCF_037023865.1",
+              "n_missed_cr": 60,
+              "cr_tiled_vs_whole": [
+                35,
+                0
+              ],
+              "rate_cr": 0.5833333333333334,
+              "n_missed_nc": 104,
+              "nc_tiled_vs_whole": [
+                14,
+                0
+              ],
+              "rate_nc": 0.1346153846153846,
+              "delta_R_g": 0.4487179487179488
+            },
+            {
+              "accession": "GCF_000696675.2",
+              "n_missed_cr": 12,
+              "cr_tiled_vs_whole": [
+                4,
+                0
+              ],
+              "rate_cr": 0.3333333333333333,
+              "n_missed_nc": 50,
+              "nc_tiled_vs_whole": [
+                6,
+                0
+              ],
+              "rate_nc": 0.12,
+              "delta_R_g": 0.21333333333333332
+            },
+            {
+              "accession": "GCF_020546685.1",
+              "n_missed_cr": 10,
+              "cr_tiled_vs_whole": [
+                5,
+                0
+              ],
+              "rate_cr": 0.5,
+              "n_missed_nc": 50,
+              "nc_tiled_vs_whole": [
+                4,
+                0
+              ],
+              "rate_nc": 0.08,
+              "delta_R_g": 0.42
+            },
+            {
+              "accession": "GCF_003324715.1",
+              "n_missed_cr": 9,
+              "cr_tiled_vs_whole": [
+                6,
+                0
+              ],
+              "rate_cr": 0.6666666666666666,
+              "n_missed_nc": 71,
+              "nc_tiled_vs_whole": [
+                2,
+                0
+              ],
+              "rate_nc": 0.028169014084507043,
+              "delta_R_g": 0.6384976525821596
+            }
+          ]
+        },
+        "descriptive_pooled_loci_only": {
+          "censor_risk_mcnemar_p_descriptive": 3.2311742677852644e-27,
+          "non_censored_mcnemar_p_descriptive": 5.377642775528102e-17,
+          "censor_risk_pooled_net_gain_rate": 0.413953488372093,
+          "non_censored_pooled_net_gain_rate": 0.10825688073394496,
+          "pooled_2x2_tables": {
+            "all": {
+              "n_missed": 760,
+              "both": 347,
+              "tiled_only": 149,
+              "whole_only": 1,
+              "neither": 263,
+              "whole_total": 348,
+              "tiled_total": 496
+            },
+            "censor_risk": {
+              "n_missed": 215,
+              "both": 29,
+              "tiled_only": 89,
+              "whole_only": 0,
+              "neither": 97,
+              "whole_total": 29,
+              "tiled_total": 118
+            },
+            "non_censored": {
+              "n_missed": 545,
+              "both": 318,
+              "tiled_only": 60,
+              "whole_only": 1,
+              "neither": 166,
+              "whole_total": 319,
+              "tiled_total": 378
+            },
+            "accessory_plasmid": {
+              "n_missed": 312,
+              "both": 159,
+              "tiled_only": 60,
+              "whole_only": 0,
+              "neither": 93,
+              "whole_total": 159,
+              "tiled_total": 219
+            },
+            "accessory_censor_risk": {
+              "n_missed": 67,
+              "both": 15,
+              "tiled_only": 32,
+              "whole_only": 0,
+              "neither": 20,
+              "whole_total": 15,
+              "tiled_total": 47
+            },
+            "accessory_non_censored": {
+              "n_missed": 245,
+              "both": 144,
+              "tiled_only": 28,
+              "whole_only": 0,
+              "neither": 73,
+              "whole_total": 144,
+              "tiled_total": 172
+            },
+            "chromosome_censor_risk": {
+              "n_missed": 148,
+              "both": 14,
+              "tiled_only": 57,
+              "whole_only": 0,
+              "neither": 77,
+              "whole_total": 14,
+              "tiled_total": 71
+            },
+            "chromosome_non_censored": {
+              "n_missed": 300,
+              "both": 174,
+              "tiled_only": 32,
+              "whole_only": 1,
+              "neither": 93,
+              "whole_total": 175,
+              "tiled_total": 206
+            }
+          }
+        }
+      }
+    }
+  },
+  "P3": {
+    "verdict": "NOT EVALUABLE",
+    "reason": "short-branch datasets with baseline v1.2.1 gain=2 < 3 (no_baseline_gain=0)",
+    "is_dryrun_rehearsal_only": false,
+    "rule": {
+      "base_practical_tol_per_site": 0.0001,
+      "band_definition": "max(1e-4, k5_shift1_jitter[arm_a], k5_shift1_jitter[arm_b]); missing jitter -> UNSCORABLE",
+      "retains_definition": "v1.2.1-v1.2.0 == WIN AND BOTH K=5 and K=10 satisfy (v1.11.0-v1.2.0 > band) AND (v1.11.0-v1.2.1 >= -band)",
+      "v111_vs_v120_eligibility": "pair-specific (short-branch datasets where 1.11.0 vs 1.2.0 is scorable, independent of 1.2.1)",
+      "min_scorable_short_branch_datasets_with_baseline_gain": 3
+    },
+    "n_short_branch_with_baseline_gain": 2,
+    "n_short_branch_no_baseline_gain": 0,
+    "n_retains": 0,
+    "n_fails_retention": 1,
+    "n_unresolved": 1,
+    "n_short_branch_v111_vs_v120_scorable": 2,
+    "v111_minus_v120_wins_losses_all_short": [
+      1,
+      1
+    ],
+    "v111_minus_v120_exact_sign_p": 1.0,
+    "per_dataset": [
+      {
+        "dataset_id": "Orchid_ycf1",
+        "status": "ok",
+        "short_branch": false,
+        "median_p_dist": 0.09603469640644362,
+        "k5_shift1_jitter": {
+          "1.2.0": 0.0030697610788497087,
+          "1.2.1": 0.003226015266802662,
+          "1.11.0": 0.0006090220453796036
+        },
+        "v111_minus_v120": {
+          "scorable": true,
+          "band": 0.0030697610788497087,
+          "k5_delta_per_site": -0.0004594028853348333,
+          "k10_delta_per_site": 0.0027519147637238978,
+          "k5_delta_total": -0.871027870594844,
+          "k10_delta_total": 5.21763039202051,
+          "class": "TIE"
+        },
+        "v111_minus_v121": {
+          "scorable": true,
+          "band": 0.003226015266802662,
+          "k5_delta_per_site": -0.002966302206956619,
+          "k10_delta_per_site": 0.0008723850860847262,
+          "k5_delta_total": -5.62410898438975,
+          "k10_delta_total": 1.654042123216641,
+          "class": "TIE"
+        },
+        "v121_minus_v120": {
+          "scorable": true,
+          "band": 0.003226015266802662,
+          "k5_delta_per_site": 0.0025068993216217856,
+          "k10_delta_per_site": 0.0018795296776391716,
+          "k5_delta_total": 4.753081113794906,
+          "k10_delta_total": 3.563588268803869,
+          "class": "TIE"
+        },
+        "retention_status": "NO_BASELINE_GAIN_TO_RETAIN"
+      },
+      {
+        "dataset_id": "Vanilla_Plastome",
+        "status": "ok",
+        "short_branch": true,
+        "median_p_dist": 0.00483244281621479,
+        "k5_shift1_jitter": {
+          "1.2.0": 0.00034709170697944103,
+          "1.2.1": 0.03532660343813965,
+          "1.11.0": 2.8686961472956796e-07
+        },
+        "v111_minus_v120": {
+          "scorable": true,
+          "band": 0.00034709170697944103,
+          "k5_delta_per_site": -0.10706036806410828,
+          "k10_delta_per_site": -0.10706069216849544,
+          "k5_delta_total": -10600.689404235745,
+          "k10_delta_total": -10600.721495755744,
+          "class": "LOSS"
+        },
+        "v111_minus_v121": {
+          "scorable": true,
+          "band": 0.03532660343813965,
+          "k5_delta_per_site": -0.15140426464014997,
+          "k10_delta_per_site": -0.15101572519747636,
+          "k5_delta_total": -14991.444667609088,
+          "k10_delta_total": -14952.973046153318,
+          "class": "LOSS"
+        },
+        "v121_minus_v120": {
+          "scorable": true,
+          "band": 0.03532660343813965,
+          "k5_delta_per_site": 0.04434389657604168,
+          "k10_delta_per_site": 0.04395503302898091,
+          "k5_delta_total": 4390.755263373343,
+          "k10_delta_total": 4352.251550397574,
+          "class": "WIN"
+        },
+        "retention_status": "FAILS_RETENTION"
+      },
+      {
+        "dataset_id": "Gentianinae_Plastid",
+        "status": "ok",
+        "short_branch": false,
+        "median_p_dist": 0.022335461449852594,
+        "k5_shift1_jitter": {
+          "1.2.0": 0.000369366309525887,
+          "1.2.1": 8.327993296752823e-06,
+          "1.11.0": 2.0692838629265964e-06
+        },
+        "v111_minus_v120": {
+          "scorable": true,
+          "band": 0.000369366309525887,
+          "k5_delta_per_site": 0.008362613584958762,
+          "k10_delta_per_site": 0.008733727611372038,
+          "k5_delta_total": 429.2111422480084,
+          "k10_delta_total": 448.25856965366984,
+          "class": "WIN"
+        },
+        "v111_minus_v121": {
+          "scorable": true,
+          "band": 0.0001,
+          "k5_delta_per_site": -0.0003601337625194637,
+          "k10_delta_per_site": -0.001073263094099751,
+          "k5_delta_total": -18.483865361311473,
+          "k10_delta_total": -55.08522830466973,
+          "class": "LOSS"
+        },
+        "v121_minus_v120": {
+          "scorable": true,
+          "band": 0.000369366309525887,
+          "k5_delta_per_site": 0.008722747347478224,
+          "k10_delta_per_site": 0.009806990705471788,
+          "k5_delta_total": 447.6950076093199,
+          "k10_delta_total": 503.34379795833956,
+          "class": "WIN"
+        },
+        "retention_status": "FAILS_RETENTION"
+      },
+      {
+        "dataset_id": "Chloroplast47",
+        "status": "ok",
+        "short_branch": true,
+        "median_p_dist": 0.0008571800307666404,
+        "k5_shift1_jitter": {
+          "1.2.0": 0.00025317400113400446,
+          "1.2.1": 4.2841115810432484e-07,
+          "1.11.0": 7.931154690776765e-07
+        },
+        "v111_minus_v120": {
+          "scorable": true,
+          "band": 0.00025317400113400446,
+          "k5_delta_per_site": 0.0020087566493957095,
+          "k10_delta_per_site": 0.001894959484877881,
+          "k5_delta_total": 270.2802159328421,
+          "k10_delta_total": 254.96869364980375,
+          "class": "WIN"
+        },
+        "v111_minus_v121": {
+          "scorable": true,
+          "band": 0.0001,
+          "k5_delta_per_site": -0.00027345668157065765,
+          "k10_delta_per_site": -1.2917543042953812e-05,
+          "k5_delta_total": -36.79386996201356,
+          "k10_delta_total": -1.7380683339724783,
+          "class": "UNRESOLVED"
+        },
+        "v121_minus_v120": {
+          "scorable": true,
+          "band": 0.00025317400113400446,
+          "k5_delta_per_site": 0.002282213330966367,
+          "k10_delta_per_site": 0.0019078770279208348,
+          "k5_delta_total": 307.07408589485567,
+          "k10_delta_total": 256.70676198377623,
+          "class": "WIN"
+        },
+        "retention_status": "UNRESOLVED"
+      },
+      {
+        "dataset_id": "Rickettsia_CoreGenome",
+        "status": "ok",
+        "short_branch": false,
+        "median_p_dist": 0.03837709365874279,
+        "k5_shift1_jitter": {
+          "1.2.0": 0.00019030039823419997,
+          "1.2.1": 9.890728416284134e-06,
+          "1.11.0": 7.17939483863006e-07
+        },
+        "v111_minus_v120": {
+          "scorable": true,
+          "band": 0.00019030039823419997,
+          "k5_delta_per_site": 0.004128803517190542,
+          "k10_delta_per_site": 0.004211526463794775,
+          "k5_delta_total": 1040.8465938626323,
+          "k10_delta_total": 1061.70055236388,
+          "class": "WIN"
+        },
+        "v111_minus_v121": {
+          "scorable": true,
+          "band": 0.0001,
+          "k5_delta_per_site": 0.0006921457117673485,
+          "k10_delta_per_site": 0.0010813154612034064,
+          "k5_delta_total": 174.48578106227797,
+          "k10_delta_total": 272.59313987661153,
+          "class": "WIN"
+        },
+        "v121_minus_v120": {
+          "scorable": true,
+          "band": 0.00019030039823419997,
+          "k5_delta_per_site": 0.0034366578054231926,
+          "k10_delta_per_site": 0.0031302110025913685,
+          "k5_delta_total": 866.3608128003543,
+          "k10_delta_total": 789.1074124872684,
+          "class": "WIN"
+        },
+        "retention_status": "RETAINS"
+      },
+      {
+        "dataset_id": "Halymeniaceae_RedAlgae_cpDNA",
+        "status": "ok",
+        "short_branch": false,
+        "median_p_dist": 0.15772014394030098,
+        "k5_shift1_jitter": {
+          "1.2.0": 0.000318843948655001,
+          "1.2.1": 0.00010520069386998898,
+          "1.11.0": 6.7548526061500525e-06
+        },
+        "v111_minus_v120": {
+          "scorable": true,
+          "band": 0.000318843948655001,
+          "k5_delta_per_site": 0.00273211854581206,
+          "k10_delta_per_site": 0.003666158548286749,
+          "k5_delta_total": 351.31219533178955,
+          "k10_delta_total": 471.41666308999993,
+          "class": "WIN"
+        },
+        "v111_minus_v121": {
+          "scorable": true,
+          "band": 0.00010520069386998898,
+          "k5_delta_per_site": 0.0018718962164869443,
+          "k10_delta_per_site": 0.0023782035232282916,
+          "k5_delta_total": 240.69964689319022,
+          "k10_delta_total": 305.8036782378331,
+          "class": "WIN"
+        },
+        "v121_minus_v120": {
+          "scorable": true,
+          "band": 0.000318843948655001,
+          "k5_delta_per_site": 0.0008602223293251158,
+          "k10_delta_per_site": 0.0012879550250584578,
+          "k5_delta_total": 110.61254843859933,
+          "k10_delta_total": 165.61298485216685,
+          "class": "WIN"
+        },
+        "retention_status": "RETAINS"
+      },
+      {
+        "dataset_id": "Bromeliaceae_Plastome",
+        "status": "ok",
+        "short_branch": false,
+        "median_p_dist": 0.010313971351602585,
+        "k5_shift1_jitter": {
+          "1.2.0": 0.00017766553453091305,
+          "1.2.1": 4.968820824124975e-06,
+          "1.11.0": 1.93805809112213e-06
+        },
+        "v111_minus_v120": {
+          "scorable": true,
+          "band": 0.00017766553453091305,
+          "k5_delta_per_site": 0.002216978352057822,
+          "k10_delta_per_site": 0.002832384650290041,
+          "k5_delta_total": 297.6537305256352,
+          "k10_delta_total": 380.2787955325912,
+          "class": "WIN"
+        },
+        "v111_minus_v121": {
+          "scorable": true,
+          "band": 0.0001,
+          "k5_delta_per_site": 0.0007887700781011372,
+          "k10_delta_per_site": 0.0007770833162440845,
+          "k5_delta_total": 105.90105945593677,
+          "k10_delta_total": 104.33198312224704,
+          "class": "WIN"
+        },
+        "v121_minus_v120": {
+          "scorable": true,
+          "band": 0.00017766553453091305,
+          "k5_delta_per_site": 0.0014282082739566844,
+          "k10_delta_per_site": 0.002055301334045956,
+          "k5_delta_total": 191.7526710696984,
+          "k10_delta_total": 275.94681241034414,
+          "class": "WIN"
+        },
+        "retention_status": "RETAINS"
+      }
+    ]
+  },
+  "P4": {
+    "verdict": "NOT SUPPORTED",
+    "reason": "0/7 datasets qualify on primary contrast v1.11.0 vs v1.2.1",
+    "is_dryrun_rehearsal_only": false,
+    "rule": {
+      "primary_contrast": "v1.11.0 vs v1.2.1 on pruned deduplicated leaves (collapse_polytomies=False, n_unique_leaves >= 4)",
+      "column_evidence_universe": "active_repeat_masked_cv_columns_with_repeated_acgt_state_per_side_and_disjoint_bases",
+      "noise_ceiling": "max(within_perturbation_dedup_nRF, K5_fold_to_fold_dedup_nRF) across both arms",
+      "dataset_qualifies": "cross_dedup_nRF > noise_ceiling AND incompatible_4of5_stable_pairs_ge1_col_displayed >= 1",
+      "cohort_supported": "n_scorable >= 3 AND n_qualifying >= 2"
+    },
+    "n_scorable": 7,
+    "n_qualifying": 0,
+    "per_dataset": [
+      {
+        "dataset_id": "Orchid_ycf1",
+        "status": "ok",
+        "n_unique_seq_leaves": 62,
+        "primary_v111_vs_v121_dedup_nRF": 0.01694915254237288,
+        "within_noise_ceil_dedup_nRF": 0.2033898305084746,
+        "within_111_dedup_ceil": 0.2033898305084746,
+        "within_121_dedup_ceil": 0.1694915254237288,
+        "incomp_4of5_stable_pairs_dedup_col_displayed": 0,
+        "v111_incomp_displayed_splits": 0,
+        "v121_incomp_displayed_splits": 0,
+        "qualifies": false,
+        "quartets_uncollapsed_desc": {
+          "coverage": 1.0,
+          "discordance": 0.0039
+        },
+        "quartets_collapsed095_desc": {
+          "coverage": 0.74685,
+          "discordance": 0.0
+        }
+      },
+      {
+        "dataset_id": "Vanilla_Plastome",
+        "status": "ok",
+        "n_unique_seq_leaves": 8,
+        "primary_v111_vs_v121_dedup_nRF": 0.6,
+        "within_noise_ceil_dedup_nRF": 1.0,
+        "within_111_dedup_ceil": 1.0,
+        "within_121_dedup_ceil": 1.0,
+        "incomp_4of5_stable_pairs_dedup_col_displayed": 0,
+        "v111_incomp_displayed_splits": 0,
+        "v121_incomp_displayed_splits": 0,
+        "qualifies": false,
+        "quartets_uncollapsed_desc": {
+          "coverage": 1.0,
+          "discordance": 0.37202797202797205
+        },
+        "quartets_collapsed095_desc": {
+          "coverage": 0.22237762237762237,
+          "discordance": 0.1509433962264151
+        }
+      },
+      {
+        "dataset_id": "Gentianinae_Plastid",
+        "status": "ok",
+        "n_unique_seq_leaves": 63,
+        "primary_v111_vs_v121_dedup_nRF": 0.0,
+        "within_noise_ceil_dedup_nRF": 0.11666666666666667,
+        "within_111_dedup_ceil": 0.11666666666666667,
+        "within_121_dedup_ceil": 0.1,
+        "incomp_4of5_stable_pairs_dedup_col_displayed": 0,
+        "v111_incomp_displayed_splits": 0,
+        "v121_incomp_displayed_splits": 0,
+        "qualifies": false,
+        "quartets_uncollapsed_desc": {
+          "coverage": 1.0,
+          "discordance": 0.0
+        },
+        "quartets_collapsed095_desc": {
+          "coverage": 0.98405,
+          "discordance": 0.0
+        }
+      },
+      {
+        "dataset_id": "Chloroplast47",
+        "status": "ok",
+        "n_unique_seq_leaves": 47,
+        "primary_v111_vs_v121_dedup_nRF": 0.22727272727272727,
+        "within_noise_ceil_dedup_nRF": 0.3409090909090909,
+        "within_111_dedup_ceil": 0.29545454545454547,
+        "within_121_dedup_ceil": 0.3409090909090909,
+        "incomp_4of5_stable_pairs_dedup_col_displayed": 1,
+        "v111_incomp_displayed_splits": 0,
+        "v121_incomp_displayed_splits": 1,
+        "qualifies": false,
+        "quartets_uncollapsed_desc": {
+          "coverage": 1.0,
+          "discordance": 0.0092
+        },
+        "quartets_collapsed095_desc": {
+          "coverage": 0.7754,
+          "discordance": 0.0
+        }
+      },
+      {
+        "dataset_id": "Rickettsia_CoreGenome",
+        "status": "ok",
+        "n_unique_seq_leaves": 51,
+        "primary_v111_vs_v121_dedup_nRF": 0.0625,
+        "within_noise_ceil_dedup_nRF": 0.125,
+        "within_111_dedup_ceil": 0.10416666666666667,
+        "within_121_dedup_ceil": 0.125,
+        "incomp_4of5_stable_pairs_dedup_col_displayed": 3,
+        "v111_incomp_displayed_splits": 2,
+        "v121_incomp_displayed_splits": 2,
+        "qualifies": false,
+        "quartets_uncollapsed_desc": {
+          "coverage": 1.0,
+          "discordance": 0.03355
+        },
+        "quartets_collapsed095_desc": {
+          "coverage": 0.9847,
+          "discordance": 0.03391896008936732
+        }
+      },
+      {
+        "dataset_id": "Halymeniaceae_RedAlgae_cpDNA",
+        "status": "ok",
+        "n_unique_seq_leaves": 65,
+        "primary_v111_vs_v121_dedup_nRF": 0.016129032258064516,
+        "within_noise_ceil_dedup_nRF": 0.04838709677419355,
+        "within_111_dedup_ceil": 0.016129032258064516,
+        "within_121_dedup_ceil": 0.04838709677419355,
+        "incomp_4of5_stable_pairs_dedup_col_displayed": 0,
+        "v111_incomp_displayed_splits": 0,
+        "v121_incomp_displayed_splits": 0,
+        "qualifies": false,
+        "quartets_uncollapsed_desc": {
+          "coverage": 1.0,
+          "discordance": 0.00025
+        },
+        "quartets_collapsed095_desc": {
+          "coverage": 0.9907,
+          "discordance": 0.0
+        }
+      },
+      {
+        "dataset_id": "Bromeliaceae_Plastome",
+        "status": "ok",
+        "n_unique_seq_leaves": 16,
+        "primary_v111_vs_v121_dedup_nRF": 0.0,
+        "within_noise_ceil_dedup_nRF": 0.07692307692307693,
+        "within_111_dedup_ceil": 0.07692307692307693,
+        "within_121_dedup_ceil": 0.07692307692307693,
+        "incomp_4of5_stable_pairs_dedup_col_displayed": 0,
+        "v111_incomp_displayed_splits": 0,
+        "v121_incomp_displayed_splits": 0,
+        "qualifies": false,
+        "quartets_uncollapsed_desc": {
+          "coverage": 1.0,
+          "discordance": 0.0
+        },
+        "quartets_collapsed095_desc": {
+          "coverage": 0.9406593406593406,
+          "discordance": 0.0
+        }
+      }
+    ]
+  }
+}
