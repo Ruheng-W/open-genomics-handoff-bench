@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the analysis snapshot used in your work. Cite the original data deposits separately."
+title: "Open Genomics Handoff Benchmark"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Ruheng
+repository-code: "https://github.com/Ruheng-W/open-genomics-handoff-bench"
+version: "snapshot-056eb9d"
+commit: "056eb9d49e3e43e7b5a1dc3294ca46568fced772"
+date-released: "2026-12-30"
+license: MIT
+abstract: >-
+  Offline verification software and archived results for bacterial gene calling,
+  plasmid annotation and protein homology search. The snapshot includes a
+  three-release SCANSION comparison, the frozen v1.1.3 benchmark and a separate
+  historical CLADON evaluation.
+keywords:
+  - microbial genomics
+  - plasmids
+  - gene prediction
+  - software benchmarking
+  - reproducibility
